@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// NU Dining security rules.
+// NURateOn security rules.
 //
 // Private data (tracker logs, goals, your ranked list) is readable only by
 // its owner, and written only by its owner once their @northeastern.edu email

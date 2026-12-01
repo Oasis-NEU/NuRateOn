@@ -9,8 +9,8 @@
         "lint": "eslint .",
         "preview": "vite preview",
         "test": "node --test test/*.test.js",
-        "test:rules": "firebase emulators:exec --only firestore --project demo-nu-dining --config ../firebase.json \"node --test test/rules.emulator.js\"",
-        "emulators": "firebase emulators:start --only auth,firestore --project demo-nu-dining --config ../firebase.json"
+        "test:rules": "firebase emulators:exec --only firestore --project demo-nurateon --config ../firebase.json \"node --test test/rules.emulator.js\"",
+        "emulators": "firebase emulators:start --only auth,firestore --project demo-nurateon --config ../firebase.json"
     },
     "dependencies": {
         "@fontsource-variable/archivo": "^5.2.5",

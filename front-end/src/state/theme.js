@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const KEY = 'nu-dining:theme';
+const KEY = 'nurateon:theme';
 const COLORS = { dark: '#0F0F10', light: '#FBF6EF' };
 
 const current = () => (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');

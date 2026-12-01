@@ -56,8 +56,8 @@ nutrition needs applied across everything.
 ## Brand Commitments
 
 - Name: NURateOn (renamed from NU Dining on 2026-11-30). The site is nurateon.vercel.app;
-  nu-dining.vercel.app still serves it so old links keep working. Verification emails still say
-  NU Dining until the Google Cloud branding name changes.
+  nu-dining.vercel.app still serves it so old links keep working. The Firebase project ID
+  (nu-dining-fbc01f) and the sender Gmail address are permanent, so they keep the old name.
   Mark: a bowl with a Northeastern-red flame (`src/ui/Logo.jsx`); the flame stays red.
 - The user's binding request: the interface should make people crave food.
 - Dish imagery (2026-11-30): CC0/public-domain food photos (Openverse), self-hosted in

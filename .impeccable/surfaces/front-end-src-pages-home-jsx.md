@@ -5,7 +5,7 @@ primary_target: "front-end/src/pages/Home.jsx"
 related_targets: ["front-end/src/pages/Menu.jsx","front-end/src/layout/AppShell.jsx"]
 ---
 
-Scope: the whole NU Dining app shell and its everyday surfaces (Today, Menu, dish sheet, Feed, Plan, Ratings). Visitor mode: Operate.
+Scope: the whole NURateOn app shell and its everyday surfaces (Today, Menu, dish sheet, Feed, Plan, Ratings). Visitor mode: Operate.
 Audience and job: Northeastern students on phones deciding where and what to eat now, later today, or in line. Proof/content: live DineOnCampus menus and hours, campus scores, student posts and photos.
 Constraints: PRODUCT.md truth rules; WCAG AA; 44px targets; the stock photos are labelled for illustration and a student photo replaces them.
 

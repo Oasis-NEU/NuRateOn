@@ -14,7 +14,7 @@ const ranking = { bucket: 'loved', name: 'Huli Huli Chicken', hall: 'stetson-eas
 
 before(async () => {
   env = await initializeTestEnvironment({
-    projectId: 'demo-nu-dining',
+    projectId: 'demo-nurateon',
     firestore: { rules: readFileSync(new URL('../../firestore.rules', import.meta.url), 'utf8'), host: '127.0.0.1', port: 8080 },
   });
 });

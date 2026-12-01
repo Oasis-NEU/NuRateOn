@@ -5,7 +5,7 @@
  * browser blocks site data. Every caller here treats it as a convenience,
  * so all failures read as "nothing stored".
  */
-const PREFIX = 'nu-dining:v1:';
+const PREFIX = 'nurateon:v1:';
 
 function store() {
   try {
