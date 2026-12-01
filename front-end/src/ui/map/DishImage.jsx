@@ -23,7 +23,8 @@ export function DishImage({ name, hall, studentThumb = null, size = 'thumb', cla
   }
 
   if (!useLobe) {
-      return <img src={src} className={`object-cover ${className}`}/>
+    // Full-bleed, unclipped; loads the same way LobePhoto does.
+    return <img src={src} alt="" loading="lazy" decoding="async" className={`object-cover ${className}`} />;
   }
   return <LobePhoto src={src} shape={shape} className={className} />;
 }
