@@ -296,7 +296,7 @@ function PickTile({ item, lit = false }) {
       >
         {/* The dish in a lobe on its hall's land: a student's photo first, else an illustrative one. */}
         <span aria-hidden="true" className={`relative block h-36 shrink-0 ${land.soft}`}>
-          <DishImage name={item.name} hall={ctx.hall} studentThumb={thumb?.thumb} size="full" className="absolute inset-x-5 -bottom-1 top-3 h-[calc(100%-0.5rem)] w-[calc(100%-2.5rem)]" />
+            <DishImage name={item.name} hall={ctx.hall} studentThumb={thumb?.thumb} size="full" className="absolute inset-0 h-full w-full" useLobe={false}/>
         </span>
         <span className="flex flex-1 flex-col p-4 pt-3">
         <span className="line-clamp-2 font-display text-xl font-[700] leading-[1.05] tracking-[-0.02em]">{item.name}</span>

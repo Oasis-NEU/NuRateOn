@@ -9,7 +9,7 @@ import { landOf, lobeFor } from './land';
  * otherwise a plain lobe of its hall's soft land colour (no picture is better
  * than a wrong one). Decorative: the dish name beside it carries the meaning.
  */
-export function DishImage({ name, hall, studentThumb = null, size = 'thumb', className = '' }) {
+export function DishImage({ name, hall, studentThumb = null, size = 'thumb', className = '', useLobe = true }) {
   const stock = foodPhotoFor(name);
   const shape = lobeFor(name);
   const src = studentThumb ?? (stock ? (size === 'thumb' ? stock.thumb : stock.src) : null);
@@ -20,6 +20,10 @@ export function DishImage({ name, hall, studentThumb = null, size = 'thumb', cla
         <Camera className="size-[30%] min-w-4 text-ink opacity-35" strokeWidth={1.75} />
       </span>
     );
+  }
+
+  if (!useLobe) {
+      return <img src={src} className={`object-cover ${className}`}/>
   }
   return <LobePhoto src={src} shape={shape} className={className} />;
 }
