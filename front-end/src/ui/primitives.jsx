@@ -2,7 +2,7 @@ import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react';
 
 export function Card({ as: Tag = 'div', className = '', children, ...rest }) {
   return (
-    <Tag className={`bg-surface border border-card-line rounded-card shadow-card ${className}`} {...rest}>
+    <Tag className={`bg-surface border-[1.5px] border-card-line rounded-card ${className}`} {...rest}>
       {children}
     </Tag>
   );
@@ -18,8 +18,8 @@ export function Chip({ pressed, onClick, icon: Icon, children, className = '', d
       disabled={disabled}
       className={`inline-flex items-center gap-1.5 min-h-11 px-4 rounded-full text-sm font-semibold whitespace-nowrap transition-colors duration-150 disabled:opacity-50 disabled:cursor-default
         ${pressed
-          ? 'bg-ink text-bg'
-          : 'bg-surface-2 text-ink-muted hover:text-ink'} ${className}`}
+          ? 'bg-sun text-on-land border-[1.5px] border-card-line'
+          : 'bg-surface text-ink border-[1.5px] border-card-line/40 hover:border-card-line'} ${className}`}
     >
       {Icon && <Icon className="size-4 shrink-0" aria-hidden="true" />}
       {children}
@@ -69,7 +69,7 @@ export function PageHeader({ title, children, actions }) {
   return (
     <header className="mb-8 sm:mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="text-title font-semibold text-ink">{title}</h1>
+        <h1 className="font-display text-[2.5rem] leading-[0.98] font-[760] tracking-[-0.02em] text-ink sm:text-hero">{title}</h1>
         {children && <div className="mt-2 sm:mt-3 text-base sm:text-lg text-ink-muted max-w-2xl">{children}</div>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}

@@ -9,7 +9,7 @@ export function AuthLayout({ title, subtitle, children, footer }) {
   return (
     <div className="min-h-dvh flex flex-col">
       <header className="sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b border-card-line px-4 material-bar sm:px-6 lg:px-8">
-        <Link to="/home" className="rounded-lg" aria-label="NU Dining, today"><Logo /></Link>
+        <Link to="/home" className="rounded-lg" aria-label="NURateOn, today"><Logo /></Link>
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <Link to="/home" className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-ink-muted hover:bg-surface-2 hover:text-ink">

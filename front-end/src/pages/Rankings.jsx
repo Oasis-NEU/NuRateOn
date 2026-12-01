@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ListOrdered, MessageSquareText } from 'lucide-react';
+import { Bookmark, Flame, ListOrdered, MessageSquareText, Trophy } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useRanks, useCampusScores } from '../state/ranks';
 import { BUCKETS } from '../data/ranking';
 import { hallBySlug } from '../data/halls';
@@ -15,6 +16,11 @@ import { useAuth } from '../state/auth';
 import { VerifyGate } from '../ui/VerifyGate';
 import { getRecentNotes } from '../backend/notes';
 import { NoteItem } from '../ui/community/Notes';
+import { getRecentlyRankedDishes } from '../backend/ranks';
+import { rankingStreak, topThisWeek, triedPerHall } from '../data/streaks';
+import { campusDate } from '../functions/campusTime';
+import { useWants } from '../state/wants';
+import { DishImage } from '../ui/map/DishImage';
 
 const SECTION = { loved: 'Loved', fine: 'Fine', disliked: 'Didn’t like' };
 
@@ -39,13 +45,109 @@ function RankedRow({ dish, place, campus, onRerank, onRemove, busy }) {
   );
 }
 
+/** Your streak and where you have eaten, from your own rankings. */
+function YourStats({ details, total }) {
+  const streak = rankingStreak(details, campusDate());
+  const halls = triedPerHall(details);
+  return (
+    <div className="mb-6 flex items-center gap-4 rounded-card border border-card-line bg-surface p-4 shadow-card">
+      <span className={`grid size-12 shrink-0 place-items-center rounded-full ${streak.days ? 'bg-coral text-on-land' : 'bg-surface-2 text-ink-subtle'}`}>
+        <Flame className="size-6" fill={streak.days ? 'currentColor' : 'none'} aria-hidden="true" />
+      </span>
+      <div className="min-w-0 text-sm">
+        <p className="text-base font-semibold">
+          {streak.days ? `${streak.days}-day ranking streak` : 'No streak yet'}
+        </p>
+        <p className="text-ink-muted">
+          {streak.days && !streak.today ? 'Rank a dish today to keep it going. ' : !streak.days ? 'Rank a dish on two days in a row to start one. ' : ''}
+          <span className="tabular">{total}</span> tried: {halls.map(h => `${hallBySlug(h.hall)?.shortName ?? h.hall} ${h.count}`).join(' · ')}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Dishes you bookmarked to try, newest first. */
+function WantList() {
+  const { wants, toggle } = useWants();
+  const items = Object.entries(wants).map(([id, w]) => ({ id, ...w })).sort((a, b) => (b.addedAt ?? 0) - (a.addedAt ?? 0));
+  if (!items.length) return null;
+  return (
+    <section aria-labelledby="want-heading" className="mb-8">
+      <h2 id="want-heading" className="mb-2 flex items-baseline justify-between gap-3 px-1">
+        <span className="text-lg font-semibold">Want to try</span>
+        <span className="text-sm text-ink-muted tabular">{items.length}</span>
+      </h2>
+      <ul className="overflow-hidden rounded-card border border-card-line bg-surface shadow-card">
+        {items.map(w => {
+          const hall = hallBySlug(w.hall);
+          return (
+            <li key={w.id} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-b-0">
+              <DishImage name={w.name} hall={w.hall} className="size-12 shrink-0" />
+              <div className="min-w-0 flex-1">
+                <p className="text-base font-semibold leading-snug">{w.name}</p>
+                <p className="mt-0.5 text-[0.8125rem] text-ink-muted">{[hall?.shortName ?? hall?.name, w.station].filter(Boolean).join(' · ')}</p>
+              </div>
+              {hall && <Link to={`/menu/${hall.slug}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-text">Menu</Link>}
+              <button type="button" onClick={() => toggle({ id: w.id, ...w }).catch(() => {})} aria-label={`Remove ${w.name} from want to try`} className="grid size-11 place-items-center rounded-full text-brand-text hover:bg-surface-2">
+                <Bookmark className="size-5" fill="currentColor" aria-hidden="true" />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-2 px-1 text-sm text-ink-muted">Today flags these when a hall is serving them.</p>
+    </section>
+  );
+}
+
+/** The best-scored dishes among those ranked in the last seven days. */
+function TopThisWeek() {
+  const [dishes, setDishes] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    getRecentlyRankedDishes().then(d => alive && setDishes(topThisWeek(d))).catch(() => alive && setDishes([]));
+    return () => { alive = false; };
+  }, []);
+  if (dishes == null) return <PageSpinner label="Loading this week’s top dishes" />;
+  if (!dishes.length) {
+    return (
+      <EmptyState icon={Trophy} title="Not enough rankings this week" action={<ButtonLink to="/home">Open today’s menus</ButtonLink>}>
+        A dish joins this list once three students have ranked it this week. Rank what you eat to get it started.
+      </EmptyState>
+    );
+  }
+  return (
+    <>
+      <ol className="overflow-hidden rounded-card border border-card-line bg-surface shadow-card">
+        {dishes.map((d, i) => {
+          const hall = hallBySlug(d.hall);
+          return (
+            <li key={d.id} className="border-b border-line last:border-b-0">
+              <Link to={hall ? `/menu/${hall.slug}` : '/home'} className="flex min-h-16 items-center gap-3 px-4 py-3 hover:bg-surface-2">
+                <span className={`w-6 shrink-0 text-base font-semibold tabular ${i < 3 ? 'text-brand-text' : 'text-ink-muted'}`}><span className="sr-only">Number </span>{i + 1}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-base font-semibold leading-snug">{d.name}</span>
+                  <span className="mt-0.5 block text-[0.8125rem] text-ink-muted tabular">{hall?.shortName ?? hall?.name ?? d.hall} · {d.count} rankings · {d.loved} loved</span>
+                </span>
+                <ScoreBadge score={d.score} label="Campus score" />
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-3 px-1 text-sm text-ink-muted">Dishes ranked by at least three students in the last seven days, by campus score.</p>
+    </>
+  );
+}
+
 /**
  * Your ranked dishes, best first, in the three buckets you placed them in.
  * Scores are relative to your own list, so they move as you rank more.
  */
 function YourList() {
   const { user, canPost, ready } = useAuth();
-  const { status, list, ranks, remove } = useRanks();
+  const { status, list, ranks, remove, details } = useRanks();
   const [rerank, setRerank] = useState(null);
   const [removing, setRemoving] = useState(null);
   const [failure, setFailure] = useState(null);
@@ -72,6 +174,8 @@ function YourList() {
   const total = list.length;
   return (
     <div>
+      {total > 0 && <YourStats details={details} total={total} />}
+      <WantList />
       {total > 0 && <p className="mb-5 px-1 text-sm text-ink-muted">{total} {total === 1 ? 'dish' : 'dishes'}, best first. Only you see this order.</p>}
 
       {status === 'error' && (
@@ -166,7 +270,8 @@ function CampusFeed() {
   );
 }
 
-const TABS = [['campus', 'Campus'], ['yours', 'Yours']];
+const TABS = [['top', 'Top this week'], ['campus', 'Notes'], ['yours', 'Yours']];
+const INTRO = { top: 'The dishes campus loved most this week.', campus: 'What students said about dining hall dishes, newest first.', yours: 'Your streak, your want-to-try list and every dish you ranked.' };
 
 /**
  * Ratings: the community log of what campus thinks of each dish, and your own
@@ -175,10 +280,10 @@ const TABS = [['campus', 'Campus'], ['yours', 'Yours']];
 export default function Rankings() {
   usePageTitle('Ratings', 'What Northeastern students say about dining hall dishes, and your own ranked list.');
   const [params, setParams] = useSearchParams();
-  const tab = params.get('tab') === 'yours' ? 'yours' : 'campus';
+  const tab = ['yours', 'campus'].includes(params.get('tab')) ? params.get('tab') : 'top';
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title="Ratings">{tab === 'campus' ? 'What students said about dining hall dishes, newest first.' : 'Every dish you ranked.'}</PageHeader>
+      <PageHeader title="Ratings">{INTRO[tab]}</PageHeader>
       <div role="tablist" aria-label="Ratings" className="mb-6 flex rounded-full bg-surface-2 p-1">
         {TABS.map(([key, label]) => (
           <button
@@ -186,15 +291,15 @@ export default function Rankings() {
             type="button"
             role="tab"
             aria-selected={tab === key}
-            onClick={() => setParams(key === 'campus' ? {} : { tab: key }, { replace: true })}
-            className={`min-h-11 flex-1 rounded-full text-sm transition-colors ${tab === key ? 'bg-surface font-semibold text-ink shadow-card ring-1 ring-card-line' : 'font-medium text-ink-muted hover:text-ink'}`}
+            onClick={() => setParams(key === 'top' ? {} : { tab: key }, { replace: true })}
+            className={`min-h-11 flex-1 rounded-full text-sm transition-colors ${tab === key ? 'bg-surface font-semibold text-ink ring-[1.5px] ring-card-line' : 'font-medium text-ink-muted hover:text-ink'}`}
           >
             {label}
           </button>
         ))}
       </div>
-      <div role="tabpanel" aria-label={tab === 'campus' ? 'Campus' : 'Yours'}>
-        {tab === 'campus' ? <CampusFeed /> : <YourList />}
+      <div role="tabpanel" aria-label={TABS.find(t => t[0] === tab)[1]}>
+        {tab === 'top' ? <TopThisWeek /> : tab === 'campus' ? <CampusFeed /> : <YourList />}
       </div>
     </div>
   );

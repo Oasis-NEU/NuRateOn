@@ -14,7 +14,7 @@ const ranking = { bucket: 'loved', name: 'Huli Huli Chicken', hall: 'stetson-eas
 
 before(async () => {
   env = await initializeTestEnvironment({
-    projectId: 'demo-nu-dining',
+    projectId: 'demo-nurateon',
     firestore: { rules: readFileSync(new URL('../../firestore.rules', import.meta.url), 'utf8'), host: '127.0.0.1', port: 8080 },
   });
 });
@@ -150,4 +150,127 @@ test('the app’s own saveRanking and removeRanking pass the rules end to end', 
   await assertSucceeds(write('loved', 'fine', { fine: [DISH] }));
   const snap = await getDoc(doc(db, `dishes/${DISH}`));
   assert.deepEqual([snap.data().loved, snap.data().fine], [1, 0]);
+});
+
+/* ---- Campus feed ---------------------------------------------------------- */
+
+/** The batch the app writes for a new post (see backend/posts.js). */
+function postBatch(db, { uid = 'alice', id = 'p1', at = Date.now(), photo = false, text = 'IV has pad see ew today', extra = {} } = {}) {
+  const b = writeBatch(db);
+  b.set(doc(db, `users/${uid}/limits/post`), { at });
+  b.set(doc(db, `users/${uid}/posts/${id}`), { createdAt: at });
+  b.set(doc(db, `posts/${id}`), {
+    hall: 'international-village', text, dishId: '', dish: '', thumb: photo ? 'data:image/webp;base64,AAAA' : '', hasPhoto: photo,
+    up: 0, down: 0, score: 0, reports: 0, createdAt: at, ...extra,
+  });
+  if (photo) b.set(doc(db, `photos/${id}`), { data: 'data:image/webp;base64,AAAA', createdAt: at });
+  return b.commit();
+}
+
+function voteBatch(db, { uid = 'bob2', id = 'p1', was = 0, now = 1 } = {}) {
+  const up = (now === 1 ? 1 : 0) - (was === 1 ? 1 : 0);
+  const down = (now === -1 ? 1 : 0) - (was === -1 ? 1 : 0);
+  const b = writeBatch(db);
+  const v = doc(db, `posts/${id}/votes/${uid}`);
+  if (now === 0) b.delete(v); else b.set(v, { v: now });
+  b.update(doc(db, `posts/${id}`), { up: increment(up), down: increment(down), score: increment(up - down) });
+  return b.commit();
+}
+
+test('a verified student can post, and the post stores no uid', async () => {
+  await assertSucceeds(postBatch(husky()));
+  const snap = await getDoc(doc(anonymous(), 'posts/p1'));
+  assert.equal(snap.exists(), true, 'anyone can read posts');
+  assert.equal('uid' in snap.data(), false);
+  await assertFails(getDoc(doc(husky('carol'), 'users/alice/posts/p1')), 'nobody else can see who posted it');
+});
+
+test('outsiders, unverified and signed-out visitors cannot post', async () => {
+  await assertFails(postBatch(outsider(), { uid: 'eve' }));
+  await assertFails(postBatch(unverified(), { uid: 'bob' }));
+  await assertFails(postBatch(anonymous()));
+});
+
+test('a post must start at zero and carry the rate-limit time', async () => {
+  await assertFails(postBatch(husky(), { extra: { up: 50, score: 50 } }));
+  const db = husky();
+  const b = writeBatch(db);
+  const at = Date.now();
+  b.set(doc(db, 'users/alice/posts/p1'), { createdAt: at });
+  b.set(doc(db, 'posts/p1'), { hall: 'campus', text: 'hi', dishId: '', dish: '', thumb: '', hasPhoto: false, up: 0, down: 0, score: 0, reports: 0, createdAt: at });
+  await assertFails(b.commit(), 'no limit document, no post');
+});
+
+test('posting twice within 30 seconds is refused', async () => {
+  const at = Date.now();
+  await assertSucceeds(postBatch(husky(), { id: 'p1', at }));
+  await assertFails(postBatch(husky(), { id: 'p2', at: at + 5000 }));
+});
+
+test('a photo post needs its photo, and a photo needs its post', async () => {
+  await assertSucceeds(postBatch(husky(), { photo: true }));
+  const db = husky('carol');
+  await assertFails(setDoc(doc(db, 'photos/p1'), { data: 'data:image/webp;base64,BBBB', createdAt: Date.now() }), 'cannot overwrite someone else’s photo');
+  await assertFails(setDoc(doc(db, 'photos/zzz'), { data: 'data:image/webp;base64,BBBB', createdAt: Date.now() }), 'no stray photos');
+});
+
+test('votes move the counters by exactly one vote', async () => {
+  await assertSucceeds(postBatch(husky()));
+  await assertSucceeds(voteBatch(husky('bob2')));
+  let snap = await getDoc(doc(anonymous(), 'posts/p1'));
+  assert.deepEqual([snap.data().up, snap.data().down, snap.data().score], [1, 0, 1]);
+  await assertFails(voteBatch(husky('bob2')), 'voting up again changes nothing and is refused');
+  await assertSucceeds(voteBatch(husky('bob2'), { was: 1, now: -1 }));
+  snap = await getDoc(doc(anonymous(), 'posts/p1'));
+  assert.deepEqual([snap.data().up, snap.data().down, snap.data().score], [0, 1, -1]);
+  await assertSucceeds(voteBatch(husky('bob2'), { was: -1, now: 0 }));
+  await assertFails(getDoc(doc(husky('carol'), 'posts/p1/votes/bob2')), 'votes are private');
+});
+
+test('counters cannot be pumped without a matching vote', async () => {
+  await assertSucceeds(postBatch(husky()));
+  const db = husky('bob2');
+  await assertFails(writeBatch(db).update(doc(db, 'posts/p1'), { up: increment(5), score: increment(5) }).commit());
+  const b = writeBatch(db);
+  b.set(doc(db, 'posts/p1/votes/bob2'), { v: 1 });
+  b.update(doc(db, 'posts/p1'), { up: increment(3), score: increment(3) });
+  await assertFails(b.commit(), 'one vote moves the count by one');
+  await assertFails(setDoc(doc(db, 'posts/p1/votes/bob2'), { v: 1 }), 'a vote without its counter change is refused');
+});
+
+test('each person can report a post once', async () => {
+  await assertSucceeds(postBatch(husky()));
+  const report = db => {
+    const b = writeBatch(db);
+    b.set(doc(db, 'posts/p1/reports/carol'), { at: Date.now() });
+    b.update(doc(db, 'posts/p1'), { reports: increment(1) });
+    return b.commit();
+  };
+  await assertSucceeds(report(husky('carol')));
+  await assertFails(report(husky('carol')));
+  const snap = await getDoc(doc(anonymous(), 'posts/p1'));
+  assert.equal(snap.data().reports, 1);
+});
+
+test('only the author can delete a post and its photo', async () => {
+  await assertSucceeds(postBatch(husky(), { photo: true }));
+  await assertFails(deleteDoc(doc(husky('carol'), 'posts/p1')));
+  const db = husky();
+  const b = writeBatch(db);
+  b.delete(doc(db, 'posts/p1'));
+  b.delete(doc(db, 'photos/p1'));
+  b.delete(doc(db, 'users/alice/posts/p1'));
+  await assertSucceeds(b.commit());
+});
+
+test('the want-to-try list is private', async () => {
+  const want = { name: 'Pad See Ew', hall: 'international-village', station: 'Wok', addedAt: 1 };
+  await assertSucceeds(setDoc(doc(husky(), `users/alice/wants/${DISH}`), want));
+  await assertFails(getDoc(doc(husky('carol'), `users/alice/wants/${DISH}`)));
+  await assertFails(setDoc(doc(unverified(), `users/bob/wants/${DISH}`), want));
+});
+
+test('ranking stamps the dish with when it was ranked, and stale stamps are refused', async () => {
+  await assertSucceeds(rankBatch(husky(), 'alice', 'loved', { loved: increment(1), at: Date.now() }));
+  await assertFails(rankBatch(husky('carol'), 'carol', 'loved', { loved: increment(1), at: 5 }));
 });

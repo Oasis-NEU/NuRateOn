@@ -1,8 +1,10 @@
 const VARIANTS = {
-  primary: 'bg-brand text-brand-ink hover:brightness-110 active:brightness-95',
-  secondary: 'bg-surface-2 text-ink hover:bg-surface-3',
+  // Land green with ink, the map's primary capsule.
+  primary: 'bg-land text-on-land hover:brightness-105 active:brightness-95',
+  // An outlined capsule on whatever ground it sits on.
+  secondary: 'bg-surface text-ink border-[1.5px] border-card-line hover:bg-surface-2',
   ghost: 'text-ink-muted hover:text-ink hover:bg-surface-2',
-  danger: 'bg-surface text-danger border border-line hover:bg-danger-soft',
+  danger: 'bg-surface text-danger border-[1.5px] border-current hover:bg-danger-soft',
 };
 
 const SIZES = {
@@ -14,8 +16,8 @@ const SIZES = {
 
 export function buttonClass({ variant = 'primary', size = 'md', block = false, className = '' } = {}) {
   return [
-    'inline-flex items-center justify-center font-semibold select-none whitespace-nowrap',
-    'transition-[background-color,border-color,color,filter,transform] duration-200 ease-apple active:scale-[0.98]',
+    'inline-flex items-center justify-center font-[620] select-none whitespace-nowrap',
+    'transition-[background-color,border-color,color,filter,transform] duration-200 ease-apple active:scale-[0.97]',
     'disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100',
     VARIANTS[variant], SIZES[size], block ? 'w-full' : '', className,
   ].join(' ');

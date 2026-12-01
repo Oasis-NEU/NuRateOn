@@ -75,7 +75,7 @@ export function Dialog({ open, onClose, title, description, children, footer, di
         <div aria-hidden="true" className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-line sm:hidden" />
         <div className="flex items-start gap-3 px-5 sm:px-6 pt-4 sm:pt-5 pb-3">
           <div className="min-w-0 flex-1">
-            <h2 id={titleId} className="text-lg font-semibold">{title}</h2>
+            <h2 id={titleId} className="font-display text-[1.75rem] font-[700] leading-[1.02] tracking-[-0.02em] text-ink">{title}</h2>
             {description && <p id={descriptionId} className="mt-1 text-sm text-ink-muted">{description}</p>}
           </div>
           {dismissible && (

@@ -21,6 +21,9 @@ import { usePageTitle } from '../lib/usePageTitle';
 import { useCampusScores, useRanks } from '../state/ranks';
 import { dishId } from '../data/ranking';
 import { MenuContext } from '../ui/menu/menuContext';
+import { useHallPhotos } from '../ui/community/useHallPhotos';
+import { HallLand, StatusCapsule } from '../ui/map/Map';
+import { landOf } from '../ui/map/land';
 import { RankSheet } from '../ui/rank/RankSheet';
 import { addDays, campusDate, formatIsoDate, relativeDayLabel } from '../functions/campusTime';
 
@@ -172,9 +175,13 @@ export default function Menu() {
   }, [hall]);
   const [detail, setDetail] = useState(null);
   const rankFromSheet = useCallback(item => { setDetail(null); openRank(item); }, [openRank]);
+  // Students' dish photos at this hall: one small query, refreshed after you post one.
+  const [photoTick, setPhotoTick] = useState(0);
+  const photos = useHallPhotos(hall?.slug ?? null, photoTick);
+  const onPhoto = useCallback(() => setPhotoTick(t => t + 1), []);
   const menuContext = useMemo(
-    () => ({ hall: hall?.slug ?? null, scores, mine, rank: rankFromSheet, show: setDetail }),
-    [hall, scores, mine, rankFromSheet],
+    () => ({ hall: hall?.slug ?? null, scores, mine, rank: rankFromSheet, show: setDetail, photos, onPhoto }),
+    [hall, scores, mine, rankFromSheet, photos, onPhoto],
   );
   const yourFavorites = useMemo(() => {
     if (!hall) return [];
@@ -248,12 +255,6 @@ export default function Menu() {
   const ready = result?.status === 'ok';
   const newCount = curated.stations.reduce((n, s) => n + s.dishes.filter(d => d.isNew).length, 0);
   const proof = newProof(fresh.compared, mealName);
-  const statusLine = (
-    <>
-      {status && date === today && <><StatusText status={status} /> · </>}
-      {formatIsoDate(date, { weekday: 'long', month: 'long', day: 'numeric' })}
-    </>
-  );
 
   const anchors = [
     ...view.plated.map(s => ({ ...s, count: s.dishes.length })),
@@ -266,23 +267,33 @@ export default function Menu() {
   return (
     <MenuContext.Provider value={menuContext}>
     <div className="mx-auto max-w-6xl">
-      <h1 className="sr-only">{hall.name}, {mealName.toLowerCase()} {dayWord.toLowerCase()}</h1>
-
+      {/* The hall's land: switching hall morphs this coast and recolours it. */}
+      <HallLand hall={hall.slug} water="var(--bg)" className="-mx-4 -mt-8 mb-5 px-4 pb-14 pt-7 sm:-mx-6 sm:-mt-12 sm:px-6 sm:pt-10 lg:mx-0 lg:mt-0 lg:overflow-hidden lg:rounded-card lg:px-8">
+        <div className="flex flex-wrap items-center gap-2">
+          {status && date === today && <StatusCapsule status={status} />}
+          <span className="text-sm font-semibold">{formatIsoDate(date, { weekday: 'long', month: 'long', day: 'numeric' })}</span>
+          <DirectionsLink hall={hall} className="ml-auto !hidden !min-h-9 !border-on-land bg-white !text-on-land hover:!bg-white/80 lg:!inline-flex" />
+        </div>
+        <h1 className="mt-3 font-display text-[3rem] font-[760] leading-[0.9] tracking-[-0.02em] sm:text-[4.25rem]">
+          {hall.name}<span className="sr-only">, {mealName.toLowerCase()} {dayWord.toLowerCase()}</span>
+        </h1>
       {/* One line of context; the pickers live in a sheet (inline on wide screens). */}
-      <div className="-mx-4 px-4 pb-3 pt-1 lg:hidden">
+      <div className="mt-5 flex gap-2 lg:hidden">
         <button
           type="button"
           onClick={() => setPickerOpen(true)}
           aria-haspopup="dialog"
-          className="flex min-h-12 w-full items-center gap-2 rounded-full bg-surface-2 pl-5 pr-4 text-left transition-colors hover:bg-surface-3"
+          className="flex min-h-12 min-w-0 flex-1 items-center gap-2 rounded-full border-[1.5px] border-on-land bg-white pl-5 pr-4 text-left text-on-land transition-transform active:scale-[0.98]"
         >
           <span className="min-w-0 flex-1 truncate text-[0.9375rem] font-semibold">
             {hall.shortName ?? hall.name} · {mealName} · {dayWord}
           </span>
-          <ChevronDown className="size-5 shrink-0 text-ink-muted" aria-hidden="true" />
+          <ChevronDown className="size-5 shrink-0 text-on-land" aria-hidden="true" />
           <span className="sr-only">. Change hall, day or meal</span>
         </button>
+        <DirectionsLink hall={hall} className="!min-h-12 shrink-0 !border-on-land bg-white !text-on-land hover:!bg-white/80" />
       </div>
+      </HallLand>
       <div className="hidden lg:block">
       {/* Hall switch keeps the chosen day and meal. */}
       <nav aria-label="Dining hall" className="mb-3">
@@ -295,7 +306,7 @@ export default function Menu() {
                   to={`/menu/${h.slug}${activeMeal ? `/${activeMeal}` : ''}${dateQuery}`}
                   aria-current={active ? 'page' : undefined}
                   className={`flex min-h-11 items-center justify-center rounded-full px-2 text-center text-sm leading-tight transition-colors
-                    ${active ? 'bg-surface font-semibold text-ink shadow-card ring-1 ring-card-line' : 'font-medium text-ink-muted hover:text-ink'}`}
+                    ${active ? `${landOf(h.slug).bg} font-semibold text-on-land ring-[1.5px] ring-card-line` : 'font-medium text-ink-muted hover:text-ink'}`}
                 >
                   <span className="sm:hidden">{h.shortName}</span><span className="hidden sm:inline">{h.name}</span>
                 </Link>
@@ -316,7 +327,7 @@ export default function Menu() {
                   to={`/menu/${hall.slug}${mealSlug ? `/${mealSlug}` : ''}${d === today ? '' : `?date=${d}`}`}
                   aria-current={active ? 'date' : undefined}
                   className={`flex min-h-12 min-w-12 flex-col items-center justify-center rounded-xl px-2.5 transition-colors
-                    ${active ? 'bg-ink text-bg' : 'text-ink-muted hover:bg-surface-2 hover:text-ink'}`}
+                    ${active ? 'bg-sun text-on-land border-[1.5px] border-card-line' : 'text-ink-muted hover:bg-surface-2 hover:text-ink'}`}
                 >
                   <span className="text-xs font-semibold leading-none">{d === today ? 'Today' : formatIsoDate(d, { weekday: 'short' })}</span>
                   <span className="mt-1 text-sm font-semibold leading-none tabular">{formatIsoDate(d, { day: 'numeric' })}</span>
@@ -363,7 +374,7 @@ export default function Menu() {
                   to={`/menu/${h.slug}${activeMeal ? `/${activeMeal}` : ''}${dateQuery}`}
                   aria-current={active ? 'page' : undefined}
                   className={`flex min-h-11 items-center justify-center rounded-full px-2 text-center text-sm leading-tight transition-colors
-                    ${active ? 'bg-surface font-semibold text-ink shadow-card ring-1 ring-card-line' : 'font-medium text-ink-muted hover:text-ink'}`}
+                    ${active ? `${landOf(h.slug).bg} font-semibold text-on-land ring-[1.5px] ring-card-line` : 'font-medium text-ink-muted hover:text-ink'}`}
                 >
                   <span className="sm:hidden">{h.shortName}</span><span className="hidden sm:inline">{h.name}</span>
                 </Link>
@@ -384,7 +395,7 @@ export default function Menu() {
                   to={`/menu/${hall.slug}${mealSlug ? `/${mealSlug}` : ''}${d === today ? '' : `?date=${d}`}`}
                   aria-current={active ? 'date' : undefined}
                   className={`flex min-h-12 min-w-12 flex-col items-center justify-center rounded-xl px-2.5 transition-colors
-                    ${active ? 'bg-ink text-bg' : 'text-ink-muted hover:bg-surface-2 hover:text-ink'}`}
+                    ${active ? 'bg-sun text-on-land border-[1.5px] border-card-line' : 'text-ink-muted hover:bg-surface-2 hover:text-ink'}`}
                 >
                   <span className="text-xs font-semibold leading-none">{d === today ? 'Today' : formatIsoDate(d, { weekday: 'short' })}</span>
                   <span className="mt-1 text-sm font-semibold leading-none tabular">{formatIsoDate(d, { day: 'numeric' })}</span>
@@ -419,10 +430,7 @@ export default function Menu() {
         </div>
       </Dialog>
 
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4">
-        <p className="text-sm text-ink-muted">{statusLine}</p>
-        <DirectionsLink hall={hall} />
-      </div>
+
 
       <SourceNotice result={result} />
 
@@ -454,7 +462,7 @@ export default function Menu() {
                   onClick={() => setFiltersOpen(true)}
                   disabled={!ready}
                   aria-haspopup="dialog"
-                  className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition-colors disabled:opacity-50 ${filterCount ? 'bg-ink text-bg' : 'text-ink-muted hover:bg-surface-3 hover:text-ink'}`}
+                  className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition-colors disabled:opacity-50 ${filterCount ? 'bg-sun text-on-land border-[1.5px] border-card-line' : 'text-ink-muted hover:bg-surface-3 hover:text-ink'}`}
                 >
                   <SlidersHorizontal className="size-4" aria-hidden="true" />
                   Filters{filterCount > 0 && <span className="tabular"> · {filterCount}</span>}

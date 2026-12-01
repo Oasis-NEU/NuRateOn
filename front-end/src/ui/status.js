@@ -31,6 +31,14 @@ export function describeStatus(days, now) {
   return { tone: 'closed', label: 'Closed', detail: `Opens ${weekday} ${shortTime(next.opens)}` };
 }
 
+/** A status as one phrase: "Open until 10 PM", "Closing soon, 10 AM", "Closed, opens 4 PM". */
+export function statusWords(status) {
+  if (!status) return '';
+  if (status.tone === 'open') return `Open ${status.detail.replace(/^Until/, 'until')}`;
+  if (status.tone === 'soon') return `Closing soon, ${status.detail.replace(/^Closes /, '')}`;
+  return `Closed, ${status.detail.charAt(0).toLowerCase()}${status.detail.slice(1)}`;
+}
+
 /** True when DineOnCampus is answering but lists no opening at all this week. */
 export function noHoursListed(halls, source) {
   return source === 'live' && halls.every(h => h.days.every(d => d.closed));

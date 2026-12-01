@@ -5,40 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Today’s menus, opening hours and nutrition for Northeastern’s three residential dining halls: Stetson East, International Village and 60 Belvidere." />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="NU Dining" />
-    <meta property="og:title" content="NU Dining" />
+    <meta property="og:site_name" content="NURateOn" />
+    <meta property="og:title" content="NURateOn" />
     <meta property="og:description" content="Today’s menus, opening hours and nutrition for Northeastern’s three residential dining halls." />
-    <meta property="og:url" content="https://nu-dining.vercel.app/" />
-    <meta property="og:image" content="https://nu-dining.vercel.app/og-image.png" />
+    <meta property="og:url" content="https://nurateon.vercel.app/" />
+    <meta property="og:image" content="https://nurateon.vercel.app/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="NU Dining logo, a bowl with a red flame, beside the words NU Dining." />
+    <meta property="og:image:alt" content="NURateOn: the words on a green map lobe, with food photos and the three dining halls as coloured capsules." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="NU Dining" />
+    <meta name="twitter:title" content="NURateOn" />
     <meta name="twitter:description" content="Today’s menus, opening hours and nutrition for Northeastern’s three residential dining halls." />
-    <meta name="twitter:image" content="https://nu-dining.vercel.app/og-image.png" />
-    <meta name="theme-color" content="#0F0F10" />
-    <!-- Dark unless the visitor chose light; set before first paint so nothing flashes. -->
+    <meta name="twitter:image" content="https://nurateon.vercel.app/og-image.png" />
+    <meta name="theme-color" content="#FBF6EF" />
+    <!-- Warm light unless the visitor chose dark; set before first paint so nothing flashes. -->
     <script>
       (function () {
-        var theme = 'dark';
-        try { if (localStorage.getItem('nu-dining:theme') === 'light') theme = 'light'; } catch (e) {}
+        var theme = 'light';
+        try {
+          // One-time move of this browser's saved data from the old NU Dining keys.
+          var ls = localStorage, old = [];
+          for (var i = 0; i < ls.length; i++) if (ls.key(i).indexOf('nu-dining:') === 0) old.push(ls.key(i));
+          old.forEach(function (k) {
+            var to = 'nurateon:' + k.slice(10);
+            if (ls.getItem(to) === null) ls.setItem(to, ls.getItem(k));
+            ls.removeItem(k);
+          });
+          if (ls.getItem('nurateon:theme') === 'dark') theme = 'dark';
+        } catch (e) {}
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F4F5' : '#0F0F10');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#FBF6EF' : '#0F0F10');
       })();
     </script>
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>NU Dining</title>
+    <title>NURateOn</title>
   </head>
   <body>
     <div id="root"></div>
     <noscript>
       <p style="font-family: system-ui, sans-serif; padding: 24px; max-width: 32rem">
-        NU Dining needs JavaScript to load live menus. You can also check
+        NURateOn needs JavaScript to load live menus. You can also check
         <a href="https://dineoncampus.com/northeastern">dineoncampus.com/northeastern</a>.
       </p>
     </noscript>

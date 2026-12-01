@@ -8,7 +8,7 @@ export function DirectionsLink({ hall, className = '' }) {
       href={directionsUrl(hall)}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline ${className}`}
+      className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] border-card-line px-4 text-sm font-semibold text-ink transition-colors hover:bg-surface-2 ${className}`}
     >
       <Navigation className="size-4" aria-hidden="true" />
       Directions<span className="sr-only"> to {hall.name} (opens maps)</span>

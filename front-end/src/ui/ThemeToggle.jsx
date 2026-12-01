@@ -1,7 +1,7 @@
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '../state/theme';
 
-/** Switches between the default dark appearance and light; the choice is remembered. */
+/** Switches between the default warm light appearance and dark; the choice is remembered. */
 export function ThemeToggle() {
   const { theme, toggle } = useTheme();
   const next = theme === 'dark' ? 'light' : 'dark';

@@ -85,7 +85,7 @@ function FeedbackSheet({ request, onClose }) {
           <label className="flex min-h-11 items-start gap-3 text-sm">
             <input type="checkbox" checked={contact} onChange={e => setContact(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[var(--brand)]" />
             <span>
-              <span className="block font-semibold">Let the NU Dining team reply to me</span>
+              <span className="block font-semibold">Let the NURateOn team reply to me</span>
               <span className="block text-ink-muted">Adds {user.email} to this note. Only the team sees it, never other students. Nothing is emailed to you now.</span>
             </span>
           </label>
@@ -104,7 +104,7 @@ function FeedbackSheet({ request, onClose }) {
           </div>
         )}
 
-        <p className="text-xs text-ink-muted">Feedback is private: only the NU Dining team reads it. It includes the page you’re on, light or dark mode, screen width and browser, so we can reproduce problems, plus your email only if you add it above.</p>
+        <p className="text-xs text-ink-muted">Feedback is private: only the NURateOn team reads it. It includes the page you’re on, light or dark mode, screen width and browser, so we can reproduce problems, plus your email only if you add it above.</p>
         {error && <p role="alert" className="text-sm font-medium text-danger">{error}</p>}
       </form>
     </Dialog>

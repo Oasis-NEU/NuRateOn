@@ -1,4 +1,4 @@
-# NU Dining
+# NURateOn
 
 Menus, opening hours, dish rankings, meal voting and a nutrition tracker for
 Northeastern's three residential dining halls.
@@ -107,12 +107,12 @@ Local development against the emulators (needs Java):
 
 ```bash
 npm run emulators --prefix front-end   # auth on :9099, Firestore on :8080
-VITE_FIREBASE_EMULATOR=1 VITE_FIREBASE_PROJECT_ID=demo-nu-dining npm run dev:frontend
+VITE_FIREBASE_EMULATOR=1 VITE_FIREBASE_PROJECT_ID=demo-nurateon npm run dev:frontend
 npm run test:rules --prefix front-end  # security rules tests
 ```
 
 Verification emails are not sent by the emulator; open the link from
-`http://127.0.0.1:9099/emulator/v1/projects/demo-nu-dining/oobCodes`.
+`http://127.0.0.1:9099/emulator/v1/projects/demo-nurateon/oobCodes`.
 
 The old Supabase project is gone. `/api/menu`, `/api/hours` and `npm run scrape` only matter if
 you set up a new scraper cache; without one, fallback 2 is skipped and menus still load live.

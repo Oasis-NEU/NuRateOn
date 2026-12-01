@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const KEY = 'nu-dining:theme';
-const COLORS = { dark: '#0F0F10', light: '#F4F4F5' };
+const KEY = 'nurateon:theme';
+const COLORS = { dark: '#0F0F10', light: '#FBF6EF' };
 
-const current = () => (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+const current = () => (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
 function apply(theme) {
   document.documentElement.dataset.theme = theme;
@@ -12,7 +12,7 @@ function apply(theme) {
 }
 
 /**
- * The app is dark unless the visitor picks light. index.html applies the
+ * The app is warm light unless the visitor picks dark. index.html applies the
  * saved choice before first paint; this keeps React in step and saves changes.
  */
 export function useTheme() {
