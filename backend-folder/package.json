@@ -1,7 +1,7 @@
 {
   "name": "backend-folder",
   "version": "1.0.0",
-  "description": "Development API and the DineOnCampus scraper for NU Dining.",
+  "description": "Development API and the DineOnCampus scraper for NURateOn.",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

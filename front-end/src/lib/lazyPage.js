@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 
-const RELOAD_FLAG = 'nu-dining:chunk-reload';
+const RELOAD_FLAG = 'nurateon:chunk-reload';
 
 /**
  * React.lazy that survives a redeploy.
