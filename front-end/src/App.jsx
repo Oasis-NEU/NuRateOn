@@ -4,6 +4,7 @@ import { AuthProvider, RequireAuth } from './state/auth';
 import { HoursProvider } from './state/hours';
 import { RanksProvider } from './state/ranks';
 import { FeedbackProvider } from './state/feedback';
+import { WantsProvider } from './state/wants';
 import { AppShell } from './layout/AppShell';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { PageSpinner } from './ui/Spinner';
@@ -18,6 +19,8 @@ import NotFound from './pages/NotFound';
 const Vote = lazyPage(() => import('./pages/Vote'));
 const Tracker = lazyPage(() => import('./pages/Tracker'));
 const Rankings = lazyPage(() => import('./pages/Rankings'));
+const Feed = lazyPage(() => import('./pages/Feed'));
+const Plan = lazyPage(() => import('./pages/Plan'));
 const Login = lazyPage(() => import('./pages/Login'));
 const Signup = lazyPage(() => import('./pages/Signup'));
 const Reset = lazyPage(() => import('./pages/Reset'));
@@ -27,9 +30,10 @@ const AuthAction = lazyPage(() => import('./pages/AuthAction'));
 export default function App() {
   return (
     <ErrorBoundary>
-      <Router>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <AuthProvider>
           <RanksProvider>
+          <WantsProvider>
           <FeedbackProvider>
           <HoursProvider>
             <Suspense fallback={<PageSpinner />}>
@@ -51,6 +55,8 @@ export default function App() {
                   <Route path="/about" element={<Navigate to="/hours" replace />} />
                   <Route path="/vote" element={<Vote />} />
                   <Route path="/rankings" element={<Rankings />} />
+                  <Route path="/feed" element={<Feed />} />
+                  <Route path="/plan" element={<Plan />} />
                   <Route path="/tracker" element={<RequireAuth feature="The tracker"><Tracker /></RequireAuth>} />
                   <Route path="*" element={<NotFound />} />
                 </Route>
@@ -58,6 +64,7 @@ export default function App() {
             </Suspense>
           </HoursProvider>
           </FeedbackProvider>
+          </WantsProvider>
           </RanksProvider>
         </AuthProvider>
       </Router>

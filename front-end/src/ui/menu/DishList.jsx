@@ -1,6 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ChevronDown, ChevronRight, Dices, Flag, Plus } from 'lucide-react';
+import { Bookmark, Check, ChevronDown, ChevronRight, Dices, Flag, Plus } from 'lucide-react';
 import { useFeedback } from '../../state/feedback';
 import { Button } from '../Button';
 import { Dialog } from '../Dialog';
@@ -12,6 +12,10 @@ import { hasRealDescription } from '../../data/curate';
 import { dishId } from '../../data/ranking';
 import { useMenuContext } from './menuContext';
 import { DishCommunity } from '../community/Notes';
+import { DishPhotos } from '../community/DishPhotos';
+import { DishImage } from '../map/DishImage';
+import { landOf } from '../map/land';
+import { useWants } from '../../state/wants';
 
 /*
  * The menu, built like a food app: a shelf of top picks you can swipe, each
@@ -54,6 +58,34 @@ const NewTag = () => <span className="ml-1.5 whitespace-nowrap align-[0.1em] tex
 /** Join phrases with " · ", keeping each phrase ("760 cal", "24 g protein") on one line. */
 const joinFacts = parts => parts.filter(Boolean).map(p => p.replace(/ /g, '\u00a0')).join('\u00a0· ');
 
+/** Diet words in a readable tint: green for plant-based, amber for gluten, blue for protein. */
+const DIET_TONE = [[/^vegan|^vegetarian/i, 'text-open'], [/gluten/i, 'text-warn'], [/protein/i, 'text-series-1']];
+const dietParts = item => (dietWords(item) ? dietWords(item).split(' · ') : [])
+  .map(t => ({ t, tone: DIET_TONE.find(([re]) => re.test(t))?.[1] ?? null }));
+
+/** Facts as one line, " · " between them, diet words tinted (the word itself carries the meaning). */
+function FactLine({ facts, className = '' }) {
+  const list = facts.filter(Boolean);
+  if (!list.length) return null;
+  return (
+    <span className={className}>
+      {list.map((f, i) => (
+        <Fragment key={`${f.t}-${i}`}>
+          {i > 0 && '\u00a0· '}
+          <span className={`whitespace-nowrap ${f.tone ? `font-semibold ${f.tone}` : ''}`}>{f.t}</span>
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
+/** A dish's student photo thumbnail from the menu's photo map, or null. */
+function useThumb(item, hallProp) {
+  const ctx = useMenuContext();
+  const hall = hallProp ?? ctx.hall;
+  return hall ? ctx.photos?.[dishId(hall, item.name)] ?? null : null;
+}
+
 /** The second line under a dish name: station, diet words, protein. */
 function metaLine(item, { showStation = false } = {}) {
   return [showStation ? item.stationLabel : null, dietWords(item) || null].filter(Boolean).join(' · ');
@@ -85,6 +117,24 @@ function AddToLog({ item, periodSlug }) {
         {state === 'done' && <Link to="/tracker" className="font-semibold text-brand-text underline underline-offset-4">Open tracker</Link>}
         {state === 'error' && <span className="text-danger">Not saved. Try again.</span>}
       </span>
+    </div>
+  );
+}
+
+/** Beli's "want to try": bookmark a dish; Today tells you when it is on. */
+function WantToTry({ dish }) {
+  const { canPost } = useAuth();
+  const { has, toggle } = useWants();
+  const [error, setError] = useState('');
+  if (!canPost) return null;
+  const on = has(dish.id);
+  return (
+    <div>
+      <Button block variant="secondary" aria-pressed={on} onClick={() => { setError(''); toggle(dish).catch(() => setError('Not saved. Try again.')); }}>
+        <Bookmark className="size-4" fill={on ? 'currentColor' : 'none'} aria-hidden="true" />
+        {on ? 'On your want-to-try list' : 'Want to try'}
+      </Button>
+      {error && <span role="status" className="mt-1 block text-center text-sm text-danger">{error}</span>}
     </div>
   );
 }
@@ -133,6 +183,7 @@ export function DishSheet({ item, open, onClose, periodSlug }) {
   return (
     <Dialog open={open} onClose={onClose} title={dish.name} description={joinFacts([dish.isNew ? 'New today' : null, ...(meta ? meta.split(' · ') : [])]) || undefined} size="lg">
       <div className="space-y-6">
+        {id && <DishPhotos dish={{ id, name: dish.name, hall: ctx.hall }} onPosted={ctx.onPhoto} />}
         {hasRealDescription(dish) && <p className="text-base text-ink-muted">{dish.description}</p>}
 
         {(campus?.score != null || yours?.score != null) && (
@@ -179,7 +230,8 @@ export function DishSheet({ item, open, onClose, periodSlug }) {
         )}
 
         <div className="grid gap-2 border-t border-line pt-5 sm:grid-cols-2">
-          {ctx.rank && ctx.hall && <Button block onClick={() => ctx.rank(dish)}>{yours ? 'Rank again' : 'Rank this dish'}</Button>}
+          {ctx.rank && ctx.hall && <div className="sm:col-span-2"><Button block onClick={() => ctx.rank(dish)}>{yours ? 'Rank again' : 'Rank this dish'}</Button></div>}
+          {id && <WantToTry dish={{ id, name: dish.name, hall: ctx.hall, station: dish.stationLabel ?? dish.station ?? '' }} />}
           <AddToLog item={dish} periodSlug={periodSlug} />
         </div>
 
@@ -198,17 +250,19 @@ export function DishSheet({ item, open, onClose, periodSlug }) {
 export function DishRow({ item, showStation = false, hall = null, to = null }) {
   const ctx = useMenuContext();
   const { campus, yours } = useScores(item, hall);
-  const sub = joinFacts([
-    yours?.score != null ? `You ${yours.score.toFixed(1)}` : null,
-    showStation ? item.stationLabel : null,
-    ...dietWords(item).split(' · '),
-    campus?.score != null && item.calories != null ? `${item.calories} cal` : null,
-  ]);
+  const thumb = useThumb(item, hall);
+  const facts = [
+    yours?.score != null ? { t: `You ${yours.score.toFixed(1)}` } : null,
+    showStation ? { t: item.stationLabel } : null,
+    ...dietParts(item),
+    campus?.score != null && item.calories != null ? { t: `${item.calories} cal` } : null,
+  ];
   const body = (
     <>
+      <DishImage name={item.name} hall={hall ?? ctx.hall} studentThumb={thumb?.thumb} className="size-14 shrink-0" />
       <span className="min-w-0 flex-1">
-        <span className="block text-base font-medium leading-snug">{item.name}{item.isNew && <NewTag />}</span>
-        {sub && <span className="mt-0.5 block text-[0.8125rem] text-ink-muted">{sub}</span>}
+        <span className="block text-base font-[560] leading-snug">{item.name}{item.isNew && <NewTag />}</span>
+        <FactLine facts={facts} className="mt-0.5 block text-[0.8125rem] text-ink-muted" />
       </span>
       {campus?.score != null
         ? <ScoreBadge score={campus.score} label="Campus score" size="sm" />
@@ -216,7 +270,7 @@ export function DishRow({ item, showStation = false, hall = null, to = null }) {
       <ChevronRight className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
     </>
   );
-  const cls = 'flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-2 active:bg-surface-3';
+  const cls = 'flex min-h-[4.5rem] w-full items-center gap-3.5 py-2.5 pl-3 pr-4 text-left transition-colors hover:bg-surface-2 active:bg-surface-3';
   return (
     <li className="border-b border-line last:border-b-0">
       {to
@@ -230,23 +284,29 @@ export function DishRow({ item, showStation = false, hall = null, to = null }) {
 function PickTile({ item, lit = false }) {
   const ctx = useMenuContext();
   const { campus, yours } = useScores(item);
-  const firstDiet = dietWords(item).split(' · ')[0] || null;
+  const thumb = useThumb(item);
+  const diet = dietParts(item)[0] ?? null;
+  const land = landOf(ctx.hall);
   return (
-    <li className="w-[15.5rem] shrink-0 snap-start sm:w-[14rem]">
+    <li className="w-[15.5rem] shrink-0 snap-start sm:w-[14.5rem]">
       <button
         type="button"
         onClick={() => ctx.show?.(item)}
-        className={`flex h-full min-h-40 w-full flex-col rounded-card border bg-surface p-4 text-left shadow-card transition-[transform,border-color,box-shadow] duration-150 ease-apple active:scale-[0.98] ${lit ? 'scale-[1.03] border-brand-text ring-2 ring-brand-text' : 'border-card-line'}`}
+        className={`flex h-full min-h-40 w-full flex-col overflow-hidden rounded-card border-[1.5px] bg-surface text-left transition-[transform,border-color] duration-[400ms] ease-map active:scale-[0.97] ${lit ? '-translate-y-1 scale-[1.03] border-card-line ring-4 ring-sun' : 'border-card-line'}`}
       >
-        <span className="block truncate text-[0.8125rem] text-ink-muted">{item.stationLabel}{item.isNew && <NewTag />}</span>
-        <span className="mt-2 line-clamp-2 text-[1.0625rem] font-semibold leading-snug">{item.name}</span>
+        {/* The dish in a lobe on its hall's land: a student's photo first, else an illustrative one. */}
+        <span aria-hidden="true" className={`relative block h-36 shrink-0 ${land.soft}`}>
+          <DishImage name={item.name} hall={ctx.hall} studentThumb={thumb?.thumb} size="full" className="absolute inset-x-5 -bottom-1 top-3 h-[calc(100%-0.5rem)] w-[calc(100%-2.5rem)]" />
+        </span>
+        <span className="flex flex-1 flex-col p-4 pt-3">
+        <span className="line-clamp-2 font-display text-xl font-[700] leading-[1.05] tracking-[-0.02em]">{item.name}</span>
+        <span className="mt-1 block truncate text-[0.8125rem] text-ink-muted">{item.stationLabel}{item.isNew && <NewTag />}</span>
         {/* The dining team's own words, when they wrote any, fill the tile; nothing is invented. */}
         {hasRealDescription(item) && <span className="mt-1.5 line-clamp-2 text-[0.8125rem] leading-snug text-ink-muted">{item.description}</span>}
         <span className="mt-auto flex items-end justify-between gap-3 pt-4">
-          <span className="text-[0.8125rem] text-ink-muted">
-            {joinFacts([item.calories != null ? `${item.calories} cal` : null, yours?.score != null ? `You ${yours.score.toFixed(1)}` : firstDiet])}
-          </span>
+          <FactLine className="text-[0.8125rem] text-ink-muted" facts={[item.calories != null ? { t: `${item.calories} cal` } : null, yours?.score != null ? { t: `You ${yours.score.toFixed(1)}` } : diet]} />
           <ScoreBadge score={campus?.score} label="Campus score" size="sm" />
+        </span>
         </span>
       </button>
     </li>
@@ -302,7 +362,7 @@ export function PicksShelf({ title, note, noteDetail, onNote, items }) {
     <section aria-labelledby="picks-heading" className="mb-8">
       <div className="mb-3 flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <h2 id="picks-heading" className="text-xl font-semibold">{title}</h2>
+          <h2 id="picks-heading" className="font-display text-[1.75rem] font-[700] leading-none tracking-[-0.02em]">{title}</h2>
           {/* "New" is inferred by comparing neighbouring days; the detail says which. */}
           {note && (
             <button type="button" onClick={onNote} title={noteDetail || undefined} className="min-h-9 text-sm font-semibold text-brand-text">
@@ -315,7 +375,7 @@ export function PicksShelf({ title, note, noteDetail, onNote, items }) {
             type="button"
             onClick={() => decide(listRef.current)}
             disabled={spinning}
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-semibold transition-colors hover:bg-surface-3 disabled:opacity-70"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border-[1.5px] border-card-line bg-sun px-4 text-sm font-semibold text-on-land transition-[filter,transform] duration-200 hover:brightness-105 active:scale-[0.97] disabled:opacity-70"
           >
             <Dices className={`size-4 ${spinning ? 'animate-spin' : ''}`} aria-hidden="true" />
             {spinning ? 'Picking…' : 'Decide for me'}
@@ -376,11 +436,11 @@ export function StationCard({ station, expanded = false }) {
   const hidden = station.dishes.length - dishes.length;
   return (
     <section id={sectionId(station.name)} aria-labelledby={headingId} className="scroll-mt-36">
-      <h2 id={headingId} className="mb-2 flex items-baseline justify-between gap-3 px-1">
-        <span className="text-lg font-semibold">{station.label}</span>
-        {station.dishes.length > 0 && <span className="text-sm text-ink-muted tabular">{station.dishes.length}</span>}
+      <h2 id={headingId} className="mb-2.5 flex items-baseline justify-between gap-3 px-1">
+        <span className="font-display text-2xl font-[700] leading-none tracking-[-0.02em]">{station.label}</span>
+        {station.dishes.length > 0 && <span className="text-sm text-ink-muted tabular">{station.dishes.length} {station.dishes.length === 1 ? 'dish' : 'dishes'}</span>}
       </h2>
-      <ul className="overflow-hidden rounded-card border border-card-line bg-surface shadow-card">
+      <ul className="overflow-hidden rounded-card border-[1.5px] border-card-line bg-surface">
         {dishes.map(item => <DishRow key={item.id} item={item} />)}
         {hidden > 0 && (
           <li className="border-b border-line last:border-b-0">
@@ -405,7 +465,7 @@ export function BuildBars({ bars, expanded = false }) {
   return (
     <section id={sectionId('build-your-own')} aria-labelledby="build-heading" className="scroll-mt-36">
       <h2 id="build-heading" className="mb-2 px-1 text-lg font-semibold">Build your own</h2>
-      <ul className="overflow-hidden rounded-card border border-card-line bg-surface shadow-card">
+      <ul className="overflow-hidden rounded-card border-[1.5px] border-card-line bg-surface">
         {bars.map(bar => (
           <FoldRow key={bar.name} defaultOpen={expanded} label={`${bar.label} · ${bar.extras.length} ${bar.extras.length === 1 ? 'ingredient' : 'ingredients'}`}>
             <PartList items={bar.extras} />
@@ -422,7 +482,7 @@ export function BuildBars({ bars, expanded = false }) {
  */
 export function StationRail({ stations, active = null, onSelect }) {
   if (stations.length < 2) return null;
-  const pill = on => `inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors duration-150 ${on ? 'bg-ink text-bg' : 'bg-surface-2 text-ink-muted hover:text-ink'}`;
+  const pill = on => `inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors duration-150 ${on ? 'bg-sun text-on-land border-[1.5px] border-card-line' : 'bg-surface text-ink border-[1.5px] border-card-line/30 hover:border-card-line'}`;
   return (
     <nav aria-label="Stations" className="sticky top-16 z-30 -mx-4 mb-6 border-b border-line bg-bg py-2 sm:mx-0">
       <ul className="relative flex gap-2 overflow-x-auto px-4 scrollbar-none sm:flex-wrap sm:overflow-visible sm:px-0">

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { CalendarClock, ChevronDown, House, LogIn, LogOut, MessageSquarePlus, Star, Trophy, Activity } from 'lucide-react';
+import { CalendarClock, ChevronDown, House, LogIn, LogOut, MessageSquarePlus, MessagesSquare, Sparkles, Star, Trophy, Activity } from 'lucide-react';
 import { useFeedback } from '../state/feedback';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { resendVerification } from '../backend/account';
@@ -8,13 +8,18 @@ import { Logo } from '../ui/Logo';
 import { buttonClass } from '../ui/buttonClass';
 import { displayName, useAuth } from '../state/auth';
 import { OFFICIAL_SITE } from '../data/dineoncampus';
+import { MapDefs } from '../ui/map/Map';
 
+// `tab: true` items are also in the phone tab bar, which holds five.
+// On phones, Hours is reached from Today and Vote from the Feed.
 const NAV = [
-  { to: '/home', label: 'Today', icon: House, match: ['/home', '/menu'] },
+  { to: '/home', label: 'Today', icon: House, match: ['/home', '/menu'], tab: true },
+  { to: '/feed', label: 'Feed', icon: MessagesSquare, match: ['/feed'], tab: true },
+  { to: '/plan', label: 'Plan', icon: Sparkles, match: ['/plan'], tab: true },
+  { to: '/rankings', label: 'Ratings', icon: Star, match: ['/rankings'], tab: true },
   { to: '/hours', label: 'Hours', icon: CalendarClock, match: ['/hours'] },
-  { to: '/rankings', label: 'Ratings', icon: Star, match: ['/rankings'] },
   { to: '/vote', label: 'Vote', icon: Trophy, match: ['/vote'] },
-  { to: '/tracker', label: 'Tracker', icon: Activity, match: ['/tracker'] },
+  { to: '/tracker', label: 'Tracker', icon: Activity, match: ['/tracker'], tab: true },
 ];
 
 const isActive = (item, pathname) => item.match.some(prefix => pathname.startsWith(prefix));
@@ -136,7 +141,7 @@ function VerifyBanner() {
 function Footer() {
   const feedback = useFeedback();
   return (
-    <footer className="mt-16 w-full border-t border-card-line bg-surface text-sm text-ink-muted">
+    <footer className="mt-16 w-full border-t-[1.5px] border-card-line bg-surface text-sm text-ink-muted">
       <div className="flex w-full flex-col gap-3 px-4 pb-28 pt-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:pb-6 lg:px-8">
         <p>Menus and hours come live from DineOnCampus. Times can change during breaks and holidays.</p>
         <div className="flex flex-wrap items-center gap-x-5">
@@ -171,19 +176,20 @@ export function AppShell() {
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-card-line material-bar">
+      <MapDefs />
+      <header className="sticky top-0 z-40 material-bar">
         <div className="flex h-16 w-full items-center gap-4 px-4 sm:px-6 lg:px-8">
-          <Link to="/home" className="rounded-lg" aria-label="NU Dining, today">
+          <Link to="/home" className="rounded-lg" aria-label="NURateOn, today">
             <Logo />
           </Link>
-          <nav aria-label="Main" className="ml-4 hidden items-stretch gap-1 self-stretch md:flex">
+          <nav aria-label="Main" className="ml-4 hidden items-center gap-1 md:flex">
             {NAV.map(item => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 aria-current={isActive(item, pathname) ? 'page' : undefined}
-                className={`relative flex h-16 items-center px-3 text-sm transition-colors
-                  ${isActive(item, pathname) ? 'font-semibold text-ink after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-brand' : 'font-medium text-ink-muted hover:text-ink'}`}
+                className={`flex min-h-10 items-center rounded-full px-3.5 text-sm transition-colors duration-200
+                  ${isActive(item, pathname) ? 'bg-land font-semibold text-on-land' : 'font-medium text-ink-muted hover:bg-surface-2 hover:text-ink'}`}
               >
                 {item.label}
               </NavLink>
@@ -205,10 +211,10 @@ export function AppShell() {
 
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-card-line material-bar pb-safe md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] md:hidden"
       >
-        <ul className="mx-auto grid max-w-lg grid-cols-5">
-          {NAV.map(item => {
+        <ul className="mx-auto grid max-w-lg grid-cols-5 rounded-full border-[1.5px] border-card-line bg-surface p-1">
+          {NAV.filter(item => item.tab).map(item => {
             const active = isActive(item, pathname);
             const Icon = item.icon;
             return (
@@ -216,10 +222,12 @@ export function AppShell() {
                 <NavLink
                   to={item.to}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors
-                    ${active ? 'text-brand-text' : 'text-ink-muted hover:text-ink'}`}
+                  className={`group flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem] transition-colors
+                    ${active ? 'font-semibold text-ink' : 'font-medium text-ink-muted hover:text-ink'}`}
                 >
-                  <Icon className="size-[22px]" strokeWidth={active ? 2.4 : 2} aria-hidden="true" />
+                  <span className={`grid h-8 w-12 place-items-center rounded-full transition-[background-color,transform] duration-[400ms] ease-map ${active ? 'scale-100 bg-land text-on-land' : 'scale-90'}`}>
+                    <Icon className="size-5" strokeWidth={active ? 2.4 : 2} aria-hidden="true" />
+                  </span>
                   {item.label}
                 </NavLink>
               </li>

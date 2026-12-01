@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE = 'NU Dining';
+const SITE = 'NURateOn';
 const DEFAULT_DESCRIPTION = 'Today’s menus, opening hours and nutrition for Northeastern’s three residential dining halls: Stetson East, International Village and 60 Belvidere.';
 
 function setMeta(selector, attr, value) {
@@ -10,7 +10,7 @@ function setMeta(selector, attr, value) {
 
 /**
  * A specific title and description per page, for tabs, bookmarks, search
- * results and link previews, instead of "NU Dining" everywhere.
+ * results and link previews, instead of "NURateOn" everywhere.
  */
 export function usePageTitle(title, description = DEFAULT_DESCRIPTION) {
   useEffect(() => {

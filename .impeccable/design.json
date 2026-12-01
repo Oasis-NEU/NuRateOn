@@ -1,568 +1,706 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-16T00:00:00Z",
-  "title": "Design System: NU Dining",
+  "generatedAt": "2026-12-01T02:20:23+00:00",
+  "title": "Design System: NURateOn",
   "extensions": {
-    "appearance": {
-      "default": "dark",
-      "selector": ":root[data-theme=\"dark\"]",
-      "lightSelector": ":root",
-      "storageKey": "nu-dining:theme",
-      "themeColor": {
-        "dark": "#0F0F10",
-        "light": "#F4F4F5"
-      },
-      "note": "index.html sets data-theme before first paint; the header ThemeToggle flips and saves it."
-    },
     "colorMeta": {
-      "brand": {
-        "role": "primary",
-        "displayName": "Coral Plate Red",
-        "canonical": "#E0283C",
-        "light": "#D41F35",
-        "cssVar": "--brand",
-        "tonalRamp": [
-          "#380A0F",
-          "#65121B",
-          "#921A27",
-          "#BE2233",
-          "#E65363",
-          "#EE8994",
-          "#F6BEC4",
-          "#FCEAEC"
-        ],
-        "legacyAliases": [
-          "--plate"
-        ]
-      },
-      "brand-ink": {
-        "role": "primary",
-        "displayName": "On Coral",
-        "canonical": "#FFFFFF",
-        "light": "#FFFFFF",
-        "cssVar": "--brand-ink",
-        "tonalRamp": [
-          "#404040",
-          "#737373",
-          "#A6A6A6",
-          "#D9D9D9",
-          "#FFFFFF",
-          "#FFFFFF",
-          "#FFFFFF",
-          "#FFFFFF"
-        ],
-        "legacyAliases": [
-          "--plate-ink"
-        ]
-      },
-      "brand-soft": {
-        "role": "primary",
-        "displayName": "Coral Wash",
-        "canonical": "#3A1A1E",
-        "light": "#FBE9EC",
-        "cssVar": "--brand-soft",
-        "tonalRamp": [
-          "#0E0608",
-          "#1A0C0E",
-          "#261114",
-          "#31161A",
-          "#61484B",
-          "#938183",
-          "#C4BABC",
-          "#EBE8E8"
-        ],
-        "legacyAliases": [
-          "--plate-muted"
-        ]
-      },
-      "brand-text": {
-        "role": "primary",
-        "displayName": "Coral Link Red",
-        "canonical": "#FF6B76",
-        "light": "#C01B30",
-        "cssVar": "--brand-text",
-        "tonalRamp": [
-          "#401B1E",
-          "#733035",
-          "#A6464D",
-          "#D95B64",
-          "#FF8991",
-          "#FFAEB4",
-          "#FFD3D6",
-          "#FFF0F1"
-        ]
-      },
-      "score-high": {
-        "role": "secondary",
-        "displayName": "Score High",
-        "canonical": "#4CD38A",
-        "light": "#13803F",
-        "cssVar": "--score-high",
-        "tonalRamp": [
-          "#133522",
-          "#225F3E",
-          "#31895A",
-          "#41B375",
-          "#70DCA1",
-          "#9DE7BF",
-          "#C9F2DC",
-          "#EDFBF3"
-        ]
-      },
-      "score-mid": {
-        "role": "secondary",
-        "displayName": "Score Mid",
-        "canonical": "#E8B54A",
-        "light": "#9A6A00",
-        "cssVar": "--score-mid",
-        "tonalRamp": [
-          "#3A2D12",
-          "#685121",
-          "#977630",
-          "#C59A3F",
-          "#EDC46E",
-          "#F2D69B",
-          "#F8E9C9",
-          "#FDF8ED"
-        ]
-      },
-      "score-low": {
-        "role": "secondary",
-        "displayName": "Score Low",
-        "canonical": "#FF7A7A",
-        "light": "#C0262D",
-        "cssVar": "--score-low",
-        "tonalRamp": [
-          "#401E1E",
-          "#733737",
-          "#A64F4F",
-          "#D96868",
-          "#FF9595",
-          "#FFB6B6",
-          "#FFD7D7",
-          "#FFF2F2"
-        ]
-      },
-      "open": {
-        "role": "tertiary",
-        "displayName": "Open Green",
-        "canonical": "#4CD38A",
-        "light": "#13803F",
-        "cssVar": "--open",
-        "tonalRamp": [
-          "#133522",
-          "#225F3E",
-          "#31895A",
-          "#41B375",
-          "#70DCA1",
-          "#9DE7BF",
-          "#C9F2DC",
-          "#EDFBF3"
-        ]
-      },
-      "open-soft": {
-        "role": "tertiary",
-        "displayName": "Open Wash",
-        "canonical": "#10291B",
-        "light": "#E6F4EA",
-        "cssVar": "--open-soft",
-        "tonalRamp": [
-          "#040A07",
-          "#07120C",
-          "#0A1B12",
-          "#0E2317",
-          "#405449",
-          "#7C8982",
-          "#B7BFBB",
-          "#E7EAE8"
-        ]
-      },
-      "warn": {
-        "role": "tertiary",
-        "displayName": "Soon Amber",
-        "canonical": "#FFB340",
-        "light": "#A84B00",
-        "cssVar": "--warn",
-        "tonalRamp": [
-          "#402D10",
-          "#73511D",
-          "#A6742A",
-          "#D99836",
-          "#FFC266",
-          "#FFD596",
-          "#FFE8C6",
-          "#FFF7EC"
-        ]
-      },
-      "warn-soft": {
-        "role": "tertiary",
-        "displayName": "Amber Wash",
-        "canonical": "#33240C",
-        "light": "#FDF0E2",
-        "cssVar": "--warn-soft",
-        "tonalRamp": [
-          "#0D0903",
-          "#171005",
-          "#211708",
-          "#2B1F0A",
-          "#5C503D",
-          "#8F8779",
-          "#C2BDB6",
-          "#EBE9E7"
-        ]
-      },
-      "danger": {
-        "role": "tertiary",
-        "displayName": "Danger",
-        "canonical": "#FF8792",
-        "light": "#B00D25",
-        "cssVar": "--danger",
-        "tonalRamp": [
-          "#402224",
-          "#733D42",
-          "#A6585F",
-          "#D9737C",
-          "#FF9FA8",
-          "#FFBDC3",
-          "#FFDBDE",
-          "#FFF3F4"
-        ]
-      },
-      "danger-soft": {
-        "role": "tertiary",
-        "displayName": "Danger Wash",
-        "canonical": "#3A1519",
-        "light": "#FBEAEC",
-        "cssVar": "--danger-soft",
-        "tonalRamp": [
-          "#0E0506",
-          "#1A090B",
-          "#260E10",
-          "#311215",
-          "#614447",
-          "#937E80",
-          "#C4B9BA",
-          "#EBE8E8"
-        ]
-      },
-      "gold": {
-        "role": "tertiary",
-        "displayName": "Gold",
-        "canonical": "#E8B64C",
-        "light": "#8A5A06",
-        "cssVar": "--gold",
-        "tonalRamp": [
-          "#3A2E13",
-          "#685222",
-          "#977631",
-          "#C59B41",
-          "#EDC570",
-          "#F2D79D",
-          "#F8E9C9",
-          "#FDF8ED"
-        ]
-      },
-      "gold-soft": {
-        "role": "tertiary",
-        "displayName": "Gold Wash",
-        "canonical": "#33280F",
-        "light": "#FBF1DA",
-        "cssVar": "--gold-soft",
-        "tonalRamp": [
-          "#0D0A04",
-          "#171207",
-          "#211A0A",
-          "#2B220D",
-          "#5C533F",
-          "#8F897B",
-          "#C2BEB7",
-          "#EBEAE7"
-        ]
-      },
-      "series-1": {
-        "role": "tertiary",
-        "displayName": "Series Blue",
-        "canonical": "#3987e5",
-        "light": "#2a78d6",
-        "cssVar": "--series-1",
-        "tonalRamp": [
-          "#0E2239",
-          "#1A3D67",
-          "#255895",
-          "#3073C3",
-          "#619FEA",
-          "#92BDF1",
-          "#C4DBF7",
-          "#EBF3FC"
-        ]
-      },
-      "bg": {
+      "water": {
         "role": "neutral",
-        "displayName": "Night Ground",
-        "canonical": "#0F0F10",
-        "light": "#F4F4F5",
-        "cssVar": "--bg",
+        "displayName": "Pond Water",
+        "canonical": "#EAF3FA",
         "tonalRamp": [
-          "#0F0F10",
-          "#1A1A1C",
-          "#2E2E32",
-          "#55555C",
-          "#908D87",
-          "#ABA8A2",
-          "#E2E2E5",
-          "#F4F4F5"
+          "#172835",
+          "#23435C",
+          "#2D628B",
+          "#3483C1",
+          "#5DA0D5",
+          "#92BCDD",
+          "#C4D9E9",
+          "#EDF3F7"
         ]
       },
       "surface": {
         "role": "neutral",
-        "displayName": "Card",
-        "canonical": "#1A1A1C",
-        "light": "#FFFFFF",
-        "cssVar": "--surface",
+        "displayName": "Paper White",
+        "canonical": "#FFFFFF",
         "tonalRamp": [
-          "#0F0F10",
-          "#1A1A1C",
-          "#2E2E32",
-          "#55555C",
-          "#908D87",
-          "#ABA8A2",
-          "#E2E2E5",
-          "#F4F4F5"
+          "#262626",
+          "#404040",
+          "#5C5C5C",
+          "#7A7A7A",
+          "#999999",
+          "#B8B8B8",
+          "#D6D6D6",
+          "#F2F2F2"
         ]
       },
       "surface-2": {
         "role": "neutral",
-        "displayName": "Raised Fill",
-        "canonical": "#242427",
-        "light": "#ECECEE",
-        "cssVar": "--surface-2",
+        "displayName": "Shallows",
+        "canonical": "#DDEBF5",
         "tonalRamp": [
-          "#0F0F10",
-          "#1A1A1C",
-          "#2E2E32",
-          "#55555C",
-          "#908D87",
-          "#ABA8A2",
-          "#E2E2E5",
-          "#F4F4F5"
+          "#192834",
+          "#264459",
+          "#326385",
+          "#3C85B9",
+          "#64A2CE",
+          "#97BDD9",
+          "#C6D9E7",
+          "#EEF3F7"
         ]
       },
       "surface-3": {
         "role": "neutral",
-        "displayName": "Pressed Fill",
-        "canonical": "#2E2E32",
-        "light": "#E2E2E5",
-        "cssVar": "--surface-3",
+        "displayName": "Deep Shallows",
+        "canonical": "#CBDFEE",
         "tonalRamp": [
-          "#0F0F10",
-          "#1A1A1C",
-          "#2E2E32",
-          "#55555C",
-          "#908D87",
-          "#ABA8A2",
-          "#E2E2E5",
-          "#F4F4F5"
+          "#1A2833",
+          "#284357",
+          "#356182",
+          "#4083B5",
+          "#68A0CA",
+          "#99BCD6",
+          "#C7D8E5",
+          "#EEF3F6"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Warm Ink",
-        "canonical": "#F3F1ED",
-        "light": "#141416",
-        "cssVar": "--ink",
+        "displayName": "Map Ink",
+        "canonical": "#1E231F",
         "tonalRamp": [
-          "#0F0F10",
-          "#1A1A1C",
-          "#2E2E32",
-          "#55555C",
-          "#908D87",
-          "#ABA8A2",
-          "#E2E2E5",
-          "#F4F4F5"
+          "#242825",
+          "#3C433E",
+          "#566258",
+          "#728375",
+          "#92A095",
+          "#B3BCB5",
+          "#D4D9D5",
+          "#F2F3F2"
         ]
       },
       "ink-muted": {
         "role": "neutral",
-        "displayName": "Muted Ink",
-        "canonical": "#ABA8A2",
-        "light": "#55555C",
-        "cssVar": "--ink-muted",
+        "displayName": "Ink Muted",
+        "canonical": "#46504A",
         "tonalRamp": [
-          "#0F0F10",
-          "#1A1A1C",
-          "#2E2E32",
-          "#55555C",
-          "#908D87",
-          "#ABA8A2",
-          "#E2E2E5",
-          "#F4F4F5"
+          "#252826",
+          "#3D433F",
+          "#57615B",
+          "#738279",
+          "#939F98",
+          "#B4BCB7",
+          "#D4D8D6",
+          "#F2F3F2"
         ]
       },
       "ink-subtle": {
         "role": "neutral",
-        "displayName": "Subtle Ink",
-        "canonical": "#908D87",
-        "light": "#6B6B73",
-        "cssVar": "--ink-subtle",
+        "displayName": "Ink Subtle",
+        "canonical": "#535D57",
         "tonalRamp": [
-          "#0F0F10",
-          "#1A1A1C",
-          "#2E2E32",
-          "#55555C",
-          "#908D87",
-          "#ABA8A2",
-          "#E2E2E5",
-          "#F4F4F5"
+          "#252826",
+          "#3D423F",
+          "#57605B",
+          "#748179",
+          "#939F98",
+          "#B4BBB7",
+          "#D4D8D6",
+          "#F2F3F2"
         ]
       },
       "line": {
         "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "#2C2C30",
-        "light": "#E2E2E5",
-        "cssVar": "--line",
+        "displayName": "Row Hairline",
+        "canonical": "#D6E4EE",
         "tonalRamp": [
-          "#0F0F10",
-          "#1A1A1C",
-          "#2E2E32",
-          "#55555C",
-          "#908D87",
-          "#ABA8A2",
-          "#E2E2E5",
-          "#F4F4F5"
+          "#1C2830",
+          "#2C4353",
+          "#3C617B",
+          "#4B82AA",
+          "#71A0C1",
+          "#9FBCD1",
+          "#CAD8E3",
+          "#EFF3F6"
         ]
       },
       "line-strong": {
         "role": "neutral",
         "displayName": "Strong Line",
-        "canonical": "#6E6C68",
-        "light": "#8D8D94",
-        "cssVar": "--line-strong",
+        "canonical": "#6B7A82",
         "tonalRamp": [
-          "#0F0F10",
-          "#1A1A1C",
-          "#2E2E32",
-          "#55555C",
-          "#908D87",
-          "#ABA8A2",
-          "#E2E2E5",
-          "#F4F4F5"
+          "#242729",
+          "#3B4144",
+          "#545E63",
+          "#6F7E86",
+          "#909CA2",
+          "#B2B9BD",
+          "#D3D7D9",
+          "#F1F2F3"
         ]
       },
       "card-line": {
         "role": "neutral",
-        "displayName": "Card Edge",
-        "canonical": "#262629",
-        "light": "#E6E6E9",
-        "cssVar": "--card-line",
+        "displayName": "Card Ink Line",
+        "canonical": "#2A302B",
         "tonalRamp": [
-          "#0F0F10",
-          "#1A1A1C",
-          "#2E2E32",
-          "#55555C",
-          "#908D87",
-          "#ABA8A2",
-          "#E2E2E5",
-          "#F4F4F5"
+          "#252825",
+          "#3D433E",
+          "#576158",
+          "#738275",
+          "#939F95",
+          "#B4BCB5",
+          "#D4D8D5",
+          "#F2F3F2"
+        ]
+      },
+      "land": {
+        "role": "primary",
+        "displayName": "Stetson Meadow Green",
+        "canonical": "#8ED462",
+        "tonalRamp": [
+          "#233418",
+          "#3A5A25",
+          "#528730",
+          "#6BBC39",
+          "#8CD161",
+          "#B0DA95",
+          "#D2E7C5",
+          "#F1F7EE"
+        ]
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Village Coral",
+        "canonical": "#FF705D",
+        "tonalRamp": [
+          "#3F140E",
+          "#6E1C11",
+          "#A82210",
+          "#ED2308",
+          "#FA4E38",
+          "#F4897B",
+          "#F4BFB8",
+          "#FAECEA"
+        ]
+      },
+      "lilac": {
+        "role": "secondary",
+        "displayName": "Belvidere Lilac",
+        "canonical": "#D2B0FF",
+        "tonalRamp": [
+          "#230E3F",
+          "#39116E",
+          "#5110A8",
+          "#6A08ED",
+          "#8B38FA",
+          "#AF7BF4",
+          "#D2B8F4",
+          "#F1EAFA"
+        ]
+      },
+      "sun": {
+        "role": "secondary",
+        "displayName": "Sun Yellow",
+        "canonical": "#F5E211",
+        "tonalRamp": [
+          "#3D3910",
+          "#6B6315",
+          "#A29616",
+          "#E4D211",
+          "#F3E43F",
+          "#EFE680",
+          "#F2EDBA",
+          "#FAF9EB"
+        ]
+      },
+      "pond": {
+        "role": "tertiary",
+        "displayName": "Pond Blue",
+        "canonical": "#2BA0FF",
+        "tonalRamp": [
+          "#0E293F",
+          "#11456E",
+          "#1064A8",
+          "#0886ED",
+          "#38A3FA",
+          "#7BBEF4",
+          "#B8D9F4",
+          "#EAF3FA"
+        ]
+      },
+      "land-soft": {
+        "role": "tertiary",
+        "displayName": "Meadow Tint",
+        "canonical": "#DCF3CC",
+        "tonalRamp": [
+          "#243517",
+          "#3B5D23",
+          "#538B2D",
+          "#6EC133",
+          "#8ED55D",
+          "#B1DD92",
+          "#D3E9C4",
+          "#F1F7ED"
+        ]
+      },
+      "coral-soft": {
+        "role": "tertiary",
+        "displayName": "Coral Tint",
+        "canonical": "#FFE0DA",
+        "tonalRamp": [
+          "#3F160E",
+          "#6E2011",
+          "#A82810",
+          "#ED2D08",
+          "#FA5738",
+          "#F48F7B",
+          "#F4C2B8",
+          "#FAEDEA"
+        ]
+      },
+      "lilac-soft": {
+        "role": "tertiary",
+        "displayName": "Lilac Tint",
+        "canonical": "#EFE3FF",
+        "tonalRamp": [
+          "#230E3F",
+          "#39116E",
+          "#5110A8",
+          "#6A08ED",
+          "#8B38FA",
+          "#AF7BF4",
+          "#D2B8F4",
+          "#F1EAFA"
+        ]
+      },
+      "sun-soft": {
+        "role": "tertiary",
+        "displayName": "Sun Tint",
+        "canonical": "#FCF6B8",
+        "tonalRamp": [
+          "#3D3910",
+          "#6B6315",
+          "#A29516",
+          "#E4D111",
+          "#F3E33F",
+          "#EFE580",
+          "#F2EDBA",
+          "#FAF8EB"
+        ]
+      },
+      "pond-soft": {
+        "role": "tertiary",
+        "displayName": "Pond Tint",
+        "canonical": "#D3EAFF",
+        "tonalRamp": [
+          "#0E273F",
+          "#11426E",
+          "#105FA8",
+          "#0880ED",
+          "#389DFA",
+          "#7BBAF4",
+          "#B8D8F4",
+          "#EAF3FA"
+        ]
+      },
+      "on-land": {
+        "role": "neutral",
+        "displayName": "Ink on Land",
+        "canonical": "#17201A",
+        "tonalRamp": [
+          "#222A25",
+          "#38473D",
+          "#4F6858",
+          "#688D74",
+          "#89A994",
+          "#AEC1B4",
+          "#D1DBD5",
+          "#F1F4F2"
+        ]
+      },
+      "on-land-muted": {
+        "role": "neutral",
+        "displayName": "Ink on Land Muted",
+        "canonical": "#2F3A33",
+        "tonalRamp": [
+          "#242926",
+          "#3B453E",
+          "#54645A",
+          "#6E8677",
+          "#8FA396",
+          "#B1BEB6",
+          "#D3D9D5",
+          "#F1F3F2"
+        ]
+      },
+      "nu-red": {
+        "role": "tertiary",
+        "displayName": "Northeastern Red (logo flame only)",
+        "canonical": "#D41F35",
+        "tonalRamp": [
+          "#381418",
+          "#621D26",
+          "#942331",
+          "#D0253A",
+          "#E25062",
+          "#E58B96",
+          "#EDC0C5",
+          "#F8ECEE"
+        ]
+      },
+      "brand-text": {
+        "role": "primary",
+        "displayName": "Fern Text Green",
+        "canonical": "#2C6A0E",
+        "tonalRamp": [
+          "#203913",
+          "#33631C",
+          "#489621",
+          "#5CD222",
+          "#7FE44E",
+          "#A7E689",
+          "#CEEDBF",
+          "#F0F9EC"
+        ]
+      },
+      "score-high": {
+        "role": "semantic",
+        "displayName": "Score High",
+        "canonical": "#1C7010",
+        "tonalRamp": [
+          "#183914",
+          "#26631D",
+          "#319523",
+          "#3AD024",
+          "#62E250",
+          "#96E58A",
+          "#C5EDC0",
+          "#EEF8EC"
+        ]
+      },
+      "score-mid": {
+        "role": "semantic",
+        "displayName": "Score Mid",
+        "canonical": "#8A5E00",
+        "tonalRamp": [
+          "#3F2F0E",
+          "#6E5111",
+          "#A87710",
+          "#EDA408",
+          "#FABC38",
+          "#F4CE7B",
+          "#F4E1B8",
+          "#FAF5EA"
+        ]
+      },
+      "score-low": {
+        "role": "semantic",
+        "displayName": "Score Low",
+        "canonical": "#C42E1F",
+        "tonalRamp": [
+          "#381814",
+          "#62241E",
+          "#932F24",
+          "#CE3627",
+          "#E05F52",
+          "#E4948C",
+          "#ECC4C0",
+          "#F8EDEC"
+        ]
+      },
+      "danger": {
+        "role": "semantic",
+        "displayName": "Danger",
+        "canonical": "#B3261A",
+        "tonalRamp": [
+          "#391714",
+          "#62221D",
+          "#952C23",
+          "#D03225",
+          "#E25C50",
+          "#E5928A",
+          "#EDC3C0",
+          "#F8EDEC"
+        ]
+      },
+      "warn": {
+        "role": "semantic",
+        "displayName": "Warn",
+        "canonical": "#9A4D00",
+        "tonalRamp": [
+          "#3F260E",
+          "#6E4011",
+          "#A85C10",
+          "#ED7A08",
+          "#FA9938",
+          "#F4B87B",
+          "#F4D6B8",
+          "#FAF2EA"
+        ]
+      },
+      "series-1": {
+        "role": "semantic",
+        "displayName": "Fact Blue (protein, chart series)",
+        "canonical": "#1A6FB8",
+        "tonalRamp": [
+          "#142839",
+          "#1D4263",
+          "#236095",
+          "#2481D1",
+          "#509FE2",
+          "#8ABBE5",
+          "#C0D8ED",
+          "#ECF3F8"
+        ]
+      },
+      "night-water": {
+        "role": "neutral",
+        "displayName": "Night Water",
+        "canonical": "#0C1820",
+        "tonalRamp": [
+          "#1B2831",
+          "#2B4455",
+          "#39637E",
+          "#4685AF",
+          "#6DA2C5",
+          "#9CBDD3",
+          "#C8D9E4",
+          "#EFF3F6"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "#14232C",
+        "tonalRamp": [
+          "#1D292F",
+          "#2E4451",
+          "#3F6378",
+          "#4F85A5",
+          "#74A2BE",
+          "#A1BDCE",
+          "#CBD9E2",
+          "#EFF3F5"
+        ]
+      },
+      "night-surface-2": {
+        "role": "neutral",
+        "displayName": "Night Shallows",
+        "canonical": "#1C2F3A",
+        "tonalRamp": [
+          "#1E292F",
+          "#304450",
+          "#416376",
+          "#5285A2",
+          "#77A2BB",
+          "#A3BDCD",
+          "#CCD9E1",
+          "#EFF3F5"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#EEF3EC",
+        "tonalRamp": [
+          "#242C21",
+          "#3B4A35",
+          "#546D4B",
+          "#6F9461",
+          "#90AF83",
+          "#B2C5AA",
+          "#D3DDCF",
+          "#F1F4F0"
+        ]
+      },
+      "night-ink-muted": {
+        "role": "neutral",
+        "displayName": "Night Ink Muted",
+        "canonical": "#AEBCB4",
+        "tonalRamp": [
+          "#242926",
+          "#3B443F",
+          "#55635B",
+          "#708579",
+          "#90A298",
+          "#B2BDB7",
+          "#D3D9D6",
+          "#F1F3F2"
+        ]
+      },
+      "night-card-line": {
+        "role": "neutral",
+        "displayName": "Night Card Line",
+        "canonical": "#71858F",
+        "tonalRamp": [
+          "#22282A",
+          "#384248",
+          "#4F6069",
+          "#67818E",
+          "#899EA9",
+          "#ADBBC2",
+          "#D1D8DB",
+          "#F1F3F4"
+        ]
+      },
+      "night-land": {
+        "role": "primary",
+        "displayName": "Night Meadow",
+        "canonical": "#84C95A",
+        "tonalRamp": [
+          "#23331A",
+          "#3A5728",
+          "#528235",
+          "#6CB540",
+          "#8DCA68",
+          "#B0D699",
+          "#D2E5C7",
+          "#F1F6EE"
+        ]
+      },
+      "night-coral": {
+        "role": "secondary",
+        "displayName": "Night Coral",
+        "canonical": "#F7695A",
+        "tonalRamp": [
+          "#3C1410",
+          "#6A1E16",
+          "#A12417",
+          "#E22612",
+          "#F15141",
+          "#EE8B81",
+          "#F2C0BB",
+          "#FAECEB"
+        ]
+      },
+      "night-lilac": {
+        "role": "secondary",
+        "displayName": "Night Lilac",
+        "canonical": "#C4A1F5",
+        "tonalRamp": [
+          "#23123A",
+          "#391A65",
+          "#521E99",
+          "#6B1ED7",
+          "#8C4AE8",
+          "#AF87E8",
+          "#D2BEEF",
+          "#F1ECF9"
+        ]
+      },
+      "night-sun": {
+        "role": "secondary",
+        "displayName": "Night Sun",
+        "canonical": "#EAD80F",
+        "tonalRamp": [
+          "#3C3811",
+          "#696217",
+          "#9F9419",
+          "#DFCF16",
+          "#EFE143",
+          "#EDE482",
+          "#F1ECBC",
+          "#F9F8EB"
+        ]
+      },
+      "night-brand-text": {
+        "role": "primary",
+        "displayName": "Night Fern Text",
+        "canonical": "#A5DF7E",
+        "tonalRamp": [
+          "#233518",
+          "#3A5C24",
+          "#538A2E",
+          "#6DBF35",
+          "#8ED45E",
+          "#B0DC93",
+          "#D3E8C4",
+          "#F1F7ED"
         ]
       }
-    },
-    "legacyAliases": {
-      "note": "Kept only so older screens resolve. Not part of the system; do not use in new code.",
-      "--plate": "--brand",
-      "--plate-ink": "--brand-ink",
-      "--plate-muted": "--brand-soft",
-      "--g1": "--surface-2",
-      "--g2": "--surface-3",
-      "--g3": "--line",
-      "--g4": "--line-strong",
-      "--g5": "--line-strong",
-      "--g6": "--ink-subtle",
-      "--g7": "--ink-muted",
-      "--g8": "#2A2A2E light / #D9D6D0 dark",
-      "--g9": "--ink"
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The single big figure on a data screen (Tracker calories left). Not a page title."
+        "purpose": "Lead hall name on its land band (3.25rem phones, 5rem wide); menu page hall name 3-4.25rem."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Page titles and auth screens."
+        "purpose": "Page titles; 2.5rem on phones, 3rem from 640px."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Picks shelf heading and hall card names on Today."
+        "purpose": "Section heads and sheet titles; stations at 1.5rem, other-hall names 2rem."
       },
-      "title-sm": {
-        "displayName": "Title small",
-        "purpose": "Station names above their cards, sheet titles, empty-state titles."
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Pick-tile and post dish names, meal lines (1.125-1.25rem)."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text and sheet descriptions; reading width near 42rem."
+        "purpose": "Reading text, descriptions, post bodies."
       },
-      "dish-name": {
-        "displayName": "Dish name",
-        "purpose": "The name in every dish row (600 on pick tiles and ranking options)."
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Dish names in menu rows."
       },
-      "subhead": {
-        "displayName": "Subhead",
-        "purpose": "Status lines, counts, chips, small buttons, link actions (400 or 600)."
+      "control": {
+        "displayName": "Control",
+        "purpose": "Button and chip labels."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Second line under a dish, tile station names, nutrition labels, tab bar labels."
-      },
-      "score-numeral": {
-        "displayName": "Score numeral",
-        "purpose": "Only inside score rings and score-range pills; 0.8125rem to 2.75rem by ring size, tabular, 700."
+        "purpose": "Status capsules, hall tags, fact lines; tabular figures for numbers."
       }
     },
     "shadows": [
       {
-        "name": "card",
-        "value": "0 1px 2px rgb(0 0 0 / 0.05), 0 6px 16px -6px rgb(0 0 0 / 0.08)",
-        "dark": "none",
-        "purpose": "Ambient lift for cards, tiles, sheets, menus and the active hall pill in light mode; dark mode raises by tone instead."
+        "name": "shadow",
+        "value": "none",
+        "purpose": "Cards, sheets and menus are flat in both themes."
+      },
+      {
+        "name": "lobe-lift-lead",
+        "value": "drop-shadow(0 10px 16px rgb(0 0 0 / 0.22))",
+        "purpose": "Filter on the lead dish photo breaking the lead hall's coastline."
+      },
+      {
+        "name": "lobe-lift-card",
+        "value": "drop-shadow(0 6px 10px rgb(0 0 0 / 0.18))",
+        "purpose": "Filter on the dish photo hanging over an other-hall card coast."
       },
       {
         "name": "material-bar",
-        "value": "background: rgb(15 15 16 / 0.86) dark, rgb(244 244 245 / 0.86) light; backdrop-filter: saturate(180%) blur(20px)",
-        "purpose": "Header and tab bar only; solid ground under prefers-reduced-transparency."
-      },
-      {
-        "name": "scrim",
-        "value": "rgb(0 0 0 / 0.6) dark, rgb(0 0 0 / 0.4) light",
-        "purpose": "Behind sheets."
+        "value": "background: rgb(234 243 250 / 0.9); backdrop-filter: saturate(180%) blur(20px)",
+        "purpose": "Sticky header only; opaque under prefers-reduced-transparency."
       }
     ],
     "motion": [
       {
+        "name": "ease-map",
+        "value": "cubic-bezier(0.34, 1.4, 0.64, 1) 400ms",
+        "purpose": "The world's single overshoot: coastline morph, tab disc, votes, week-strip days, lit pick tile. Intentional despite the bounce-easing advisory."
+      },
+      {
         "name": "ease-apple",
         "value": "cubic-bezier(0.25, 0.1, 0.25, 1)",
-        "purpose": "All state transitions; buttons 200ms, rows and chips 150ms, fades 220ms."
+        "purpose": "Colour changes, 200ms button press (scale 0.97), 220-400ms fades."
       },
       {
         "name": "ease-spring",
         "value": "linear(0, 0.016, 0.063 2.4%, 0.233 5%, 0.453 7.9%, 0.672 11.3%, 0.84 15.1%, 0.946 19.4%, 1.002 24.1%, 1.02 29.5%, 1.016 36%, 1.004 45%, 1)",
-        "purpose": "Sheets settling (420ms) and ranking steps (320ms); about 2% overshoot."
+        "purpose": "Sheets rising (420ms) and step transitions (320ms)."
       },
       {
         "name": "ease-spring-lively",
         "value": "linear(0, 0.03, 0.12 3%, 0.42 8%, 0.79 13%, 1.03 18%, 1.1 22%, 1.09 26%, 1.03 32%, 0.99 38%, 0.985 44%, 1 56%, 1)",
-        "purpose": "The one celebratory moment: a ranking score landing (560ms)."
+        "purpose": "Only a ranking's score landing (560ms pop)."
       },
       {
-        "name": "press",
-        "value": "transform: scale(0.98)",
-        "purpose": "Buttons, pick tiles and ranking options on press."
-      },
-      {
-        "name": "reduced-motion",
-        "value": "durations 0.01ms",
-        "purpose": "prefers-reduced-motion collapses all animation."
+        "name": "confetti",
+        "value": "canvas burst, 140 bits in land/coral/lilac/sun/pond, < 1.7s",
+        "purpose": "One-shot celebration; never blocks taps; skipped for reduced motion."
       }
     ],
     "breakpoints": [
@@ -579,9 +717,9 @@
         "value": "1024px"
       }
     ],
-    "focus": {
-      "value": "outline: 2px solid var(--brand-text); outline-offset: 2px",
-      "purpose": "Every keyboard-reachable element, never removed."
+    "themes": {
+      "default": "light (pond water)",
+      "dark": "night map, chosen by the visitor, remembered, set before first paint via data-theme"
     }
   },
   "components": [
@@ -589,130 +727,122 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one coral action on a surface: Rank this dish, Try again.",
-      "html": "<button class=\"ds-btn-primary\">Rank this dish</button>",
-      "css": ".ds-btn-primary{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border:0;border-radius:9999px;background:var(--brand,#E0283C);color:var(--brand-ink,#fff);font-size:1.0625rem;font-weight:600;cursor:pointer;transition:filter 200ms cubic-bezier(0.25, 0.1, 0.25, 1),transform 200ms cubic-bezier(0.25, 0.1, 0.25, 1)}.ds-btn-primary:hover{filter:brightness(1.1)}.ds-btn-primary:active{filter:brightness(.95);transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid var(--brand-text,#FF6B76);outline-offset:2px}"
+      "description": "Land-green capsule with on-land ink text and a trailing arrow chip; the main action on white or water.",
+      "html": "<button class=\"ds-btn-primary\">Dinner menu <span class=\"ds-arrow-chip\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:9999px;font-family:'Archivo Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:1.0625rem;font-weight:620;white-space:nowrap;cursor:pointer;transition:background-color .2s cubic-bezier(0.25, 0.1, 0.25, 1),filter .2s cubic-bezier(0.25, 0.1, 0.25, 1),transform .2s cubic-bezier(0.25, 0.1, 0.25, 1);background:var(--land,#8ED462);color:var(--on-land,#17201A);border:0;padding:8px 8px 8px 20px;min-height:48px;gap:12px;} .ds-btn-primary:hover{filter:brightness(1.05);} .ds-btn-primary:active{transform:scale(.97);filter:brightness(.95);} .ds-btn-primary:focus-visible{outline:2px solid var(--brand-text, #2C6A0E);outline-offset:2px;} .ds-arrow-chip{display:grid;place-items:center;width:32px;height:32px;border-radius:9999px;background:var(--on-land,#17201A);color:#fff;}"
+    },
+    {
+      "name": "Primary on Land",
+      "kind": "button",
+      "refersTo": "button-primary-on-land",
+      "description": "On a hall's own land the primary turns ink, with a white arrow chip.",
+      "html": "<div class=\"ds-land-demo\"><button class=\"ds-btn-onland\">Dinner menu <span class=\"ds-arrow-chip-w\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></button></div>",
+      "css": ".ds-land-demo{background:var(--land,#8ED462);padding:24px;} .ds-btn-onland{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:9999px;font-family:'Archivo Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:1.0625rem;font-weight:620;white-space:nowrap;cursor:pointer;transition:background-color .2s cubic-bezier(0.25, 0.1, 0.25, 1),filter .2s cubic-bezier(0.25, 0.1, 0.25, 1),transform .2s cubic-bezier(0.25, 0.1, 0.25, 1);background:var(--on-land,#17201A);color:#fff;border:0;padding:8px 8px 8px 20px;min-height:48px;gap:12px;font-size:.9375rem;font-weight:600;} .ds-btn-onland:hover{filter:brightness(1.1);} .ds-btn-onland:active{transform:scale(.97);} .ds-btn-onland:focus-visible{outline:2px solid var(--brand-text, #2C6A0E);outline-offset:2px;} .ds-arrow-chip-w{display:grid;place-items:center;width:32px;height:32px;border-radius:9999px;background:#fff;color:var(--on-land,#17201A);}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Neutral filled pill for second actions: Add to my log, Sign in.",
-      "html": "<button class=\"ds-btn-secondary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>Add to my log</button>",
-      "css": ".ds-btn-secondary{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 24px;border:0;border-radius:9999px;background:var(--surface-2,#242427);color:var(--ink,#F3F1ED);font-size:1.0625rem;font-weight:600;cursor:pointer;transition:background-color 200ms cubic-bezier(0.25, 0.1, 0.25, 1),transform 200ms cubic-bezier(0.25, 0.1, 0.25, 1)}.ds-btn-secondary:hover{background:var(--surface-3,#2E2E32)}.ds-btn-secondary:active{transform:scale(.98)}.ds-btn-secondary:focus-visible{outline:2px solid var(--brand-text,#FF6B76);outline-offset:2px}"
+      "description": "White capsule with a 1.5px ink outline.",
+      "html": "<button class=\"ds-btn-secondary\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 11 19-9-9 19-2-8-8-2z\"/></svg> Directions</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:9999px;font-family:'Archivo Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:1.0625rem;font-weight:620;white-space:nowrap;cursor:pointer;transition:background-color .2s cubic-bezier(0.25, 0.1, 0.25, 1),filter .2s cubic-bezier(0.25, 0.1, 0.25, 1),transform .2s cubic-bezier(0.25, 0.1, 0.25, 1);background:var(--surface,#fff);color:var(--ink,#1E231F);border:1.5px solid var(--card-line,#2A302B);} .ds-btn-secondary:hover{background:var(--surface-2,#DDEBF5);} .ds-btn-secondary:active{transform:scale(.97);} .ds-btn-secondary:focus-visible{outline:2px solid var(--brand-text, #2C6A0E);outline-offset:2px;}"
     },
     {
-      "name": "Filter Chip",
+      "name": "Chip",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Toggle pill for diet and allergen filters; pressed flips to ink and sets aria-pressed.",
-      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Vegan</button><button class=\"ds-chip\" aria-pressed=\"false\">Vegetarian</button><button class=\"ds-chip\" aria-pressed=\"false\">Avoiding gluten</button></div>",
-      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap}.ds-chip{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:9999px;background:var(--surface-2,#242427);color:var(--ink-muted,#ABA8A2);font-size:.9375rem;font-weight:600;cursor:pointer;transition:background-color 150ms,color 150ms}.ds-chip:hover{color:var(--ink,#F3F1ED)}.ds-chip[aria-pressed=true]{background:var(--ink,#F3F1ED);color:var(--bg,#0F0F10)}.ds-chip:focus-visible{outline:2px solid var(--brand-text,#FF6B76);outline-offset:2px}"
+      "description": "Toggle capsule; pressed fills sun yellow with a full ink outline.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Vegetarian</button><button class=\"ds-chip\" aria-pressed=\"false\">High protein</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;} .ds-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9999px;font-family:'Archivo Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:.9375rem;font-weight:600;background:var(--surface,#fff);color:var(--ink,#1E231F);border:1.5px solid rgb(42 48 43 / .4);cursor:pointer;transition:border-color .15s,background-color .15s;} .ds-chip:hover{border-color:var(--card-line,#2A302B);} .ds-chip[aria-pressed=true]{background:var(--sun,#F5E211);color:var(--on-land,#17201A);border-color:var(--card-line,#2A302B);} .ds-chip:focus-visible{outline:2px solid var(--brand-text, #2C6A0E);outline-offset:2px;}"
     },
     {
-      "name": "Station Card",
+      "name": "Status Capsule",
+      "kind": "chip",
+      "refersTo": "status-capsule-open",
+      "description": "Hall state in words: sun when open, coral when soon, white outlined when closed.",
+      "html": "<div class=\"ds-status-row\"><span class=\"ds-status ds-open\">Open until 10 PM</span><span class=\"ds-status ds-soon\">Opens at 5 PM</span><span class=\"ds-status ds-closed\">Closed, opens tomorrow 8 AM</span></div>",
+      "css": ".ds-status-row{display:flex;flex-wrap:wrap;gap:8px;} .ds-status{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:9999px;font-family:'Archivo Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:.8125rem;font-weight:600;white-space:nowrap;} .ds-open{background:var(--sun,#F5E211);color:var(--on-land,#17201A);} .ds-soon{background:var(--coral,#FF705D);color:var(--on-land,#17201A);} .ds-closed{background:var(--surface,#fff);color:var(--ink,#1E231F);border:1px solid var(--card-line,#2A302B);}"
+    },
+    {
+      "name": "Hall Card with Coastline",
       "kind": "card",
-      "refersTo": "station-card",
-      "description": "A station: name and count over one grouped card of dish rows with hairline dividers, rings and chevrons.",
-      "html": "<section class=\"ds-station\"><h2 class=\"ds-station-h\"><span>Cucina</span><span class=\"ds-count\">6</span></h2><ul class=\"ds-card\"><li><button class=\"ds-row\"><span class=\"ds-row-main\"><span class=\"ds-name\">Spicy Street Corn Mac <span class=\"ds-new\">New</span></span><span class=\"ds-sub\">Vegetarian · 760 cal</span></span><span class=\"ds-ring ds-mid\">5.7</span><svg class=\"ds-chev\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></button></li><li><button class=\"ds-row\"><span class=\"ds-row-main\"><span class=\"ds-name\">Chicken Nuggets</span><span class=\"ds-sub\">26 g protein</span></span><span class=\"ds-ring ds-high\">6.9</span><svg class=\"ds-chev\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></button></li><li><button class=\"ds-row ds-more\">Show 4 more</button></li></ul></section>",
-      "css": ".ds-station{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;color:var(--ink,#F3F1ED);max-width:420px}.ds-station-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;padding:0 4px;font-size:1.25rem;font-weight:600;letter-spacing:-.02em}.ds-count{font-size:.9375rem;font-weight:400;color:var(--ink-muted,#ABA8A2);font-variant-numeric:tabular-nums}.ds-card{list-style:none;margin:0;padding:0;overflow:hidden;border-radius:18px;border:1px solid var(--card-line,#262629);background:var(--surface,#1A1A1C);box-shadow:var(--shadow,none)}.ds-card li{border-bottom:1px solid var(--line,#2C2C30)}.ds-card li:last-child{border-bottom:0}.ds-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 16px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background-color 150ms}.ds-row:hover{background:var(--surface-2,#242427)}.ds-row:active{background:var(--surface-3,#2E2E32)}.ds-row:focus-visible{outline:2px solid var(--brand-text,#FF6B76);outline-offset:-2px}.ds-row-main{flex:1;min-width:0}.ds-name{display:block;font-size:1.0625rem;font-weight:500;line-height:1.375}.ds-new{margin-left:6px;font-size:.8125rem;font-weight:600;color:var(--ink-subtle,#908D87)}.ds-sub{display:block;margin-top:2px;font-size:.8125rem;color:var(--ink-muted,#ABA8A2)}.ds-chev{flex-shrink:0;color:var(--ink-subtle,#908D87)}.ds-more{min-height:48px;font-size:.9375rem;font-weight:600;color:var(--brand-text,#FF6B76)}.ds-ring{display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border:2px solid;border-radius:9999px;font-size:.8125rem;font-weight:700;font-variant-numeric:tabular-nums}.ds-high{color:var(--score-high,#4CD38A)}.ds-mid{color:var(--score-mid,#E8B54A)}.ds-low{color:var(--score-low,#FF7A7A)}"
-    },
-    {
-      "name": "Score Ring",
-      "kind": "custom",
-      "refersTo": "score-ring",
-      "description": "Beli-style ring: the number always shown, ring and numeral tinted by tier (6.8 and 3.4 cut-offs).",
-      "html": "<div class=\"ds-rings\"><span class=\"ds-r ds-rh\">8.4</span><span class=\"ds-r ds-rm\">5.7</span><span class=\"ds-r ds-rl\">2.1</span><span class=\"ds-r ds-rh ds-rlg\">9.2</span></div>",
-      "css": ".ds-rings{display:flex;gap:16px;align-items:center;font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif}.ds-r{display:grid;place-items:center;width:48px;height:48px;border:2px solid;border-radius:9999px;font-size:.9375rem;font-weight:700;font-variant-numeric:tabular-nums}.ds-rh{color:var(--score-high,#4CD38A)}.ds-rm{color:var(--score-mid,#E8B54A)}.ds-rl{color:var(--score-low,#FF7A7A)}.ds-rlg{width:112px;height:112px;border-width:3px;font-size:2.75rem}"
-    },
-    {
-      "name": "Pick Tile",
-      "kind": "card",
-      "refersTo": "pick-tile",
-      "description": "A tile on the swipeable picks shelf; the next tile peeks.",
-      "html": "<ul class=\"ds-shelf\"><li><button class=\"ds-tile\"><span class=\"ds-t-st\">Cucina <span class=\"ds-t-new\">New</span></span><span class=\"ds-t-name\">Spicy Street Corn Macaroni and Cheese</span><span class=\"ds-t-desc\">Cilantro lime street corn, mac n cheese, hot cheetos.</span><span class=\"ds-t-foot\"><span>760 cal · Vegetarian</span><span class=\"ds-t-ring\">5.7</span></span></button></li><li><button class=\"ds-tile\"><span class=\"ds-t-st\">Homestyle</span><span class=\"ds-t-name\">Chicken Nuggets</span><span class=\"ds-t-foot\"><span>500 cal · 26 g protein</span><span class=\"ds-t-ring ds-t-hi\">6.9</span></span></button></li></ul>",
-      "css": ".ds-shelf{list-style:none;margin:0;padding:0 0 4px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:420px;scrollbar-width:none;font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif}.ds-shelf li{flex:0 0 248px;scroll-snap-align:start}.ds-tile{display:flex;flex-direction:column;width:100%;height:100%;min-height:160px;padding:16px;border:1px solid var(--card-line,#262629);border-radius:18px;background:var(--surface,#1A1A1C);box-shadow:var(--shadow,none);color:var(--ink,#F3F1ED);font:inherit;text-align:left;cursor:pointer;transition:transform 150ms cubic-bezier(0.25, 0.1, 0.25, 1)}.ds-tile:active{transform:scale(.98)}.ds-tile:focus-visible{outline:2px solid var(--brand-text,#FF6B76);outline-offset:2px}.ds-t-st{font-size:.8125rem;color:var(--ink-muted,#ABA8A2)}.ds-t-new{margin-left:6px;font-weight:600;color:var(--ink-subtle,#908D87)}.ds-t-name{margin-top:8px;font-size:1.0625rem;font-weight:600;line-height:1.375}.ds-t-desc{margin-top:6px;font-size:.8125rem;line-height:1.375;color:var(--ink-muted,#ABA8A2)}.ds-t-foot{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:.8125rem;color:var(--ink-muted,#ABA8A2)}.ds-t-ring{display:grid;place-items:center;width:40px;height:40px;border:2px solid;border-radius:9999px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--score-mid,#E8B54A)}.ds-t-hi{color:var(--score-high,#4CD38A)}"
+      "refersTo": "card",
+      "description": "White ink-outlined card whose top is the hall's land, edged by a wavy coast; status capsule over a Bricolage hall name.",
+      "html": "<section class=\"ds-hall\"><div class=\"ds-hall-land\"><span class=\"ds-status ds-open\">Open until 10 PM</span><h3 class=\"ds-hall-name\">International Village</h3><p class=\"ds-hall-hours\">8 AM–10 PM today</p><svg class=\"ds-coast\" viewBox=\"0 0 400 40\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0,40 L0,26 C60,30 110,4 176,12 C240,20 268,36 320,22 C356,12 380,2 400,8 L400,40 Z\" fill=\"#fff\"/></svg></div><ul class=\"ds-rows\"><li class=\"ds-row\"><span class=\"ds-row-name\">Chicken Tikka Masala Pasta</span><span class=\"ds-row-facts\">Cucina · 740 cal</span></li><li class=\"ds-row\"><span class=\"ds-row-name\">Huli Huli Chicken</span><span class=\"ds-row-facts\">Homestyle · 270 cal</span></li></ul></section>",
+      "css": ".ds-hall{max-width:360px;overflow:hidden;border-radius:24px;border:1.5px solid var(--card-line,#2A302B);background:var(--surface,#fff);font-family:'Archivo Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;color:var(--ink,#1E231F);} .ds-hall-land{position:relative;background:var(--coral,#FF705D);color:var(--on-land,#17201A);padding:20px 20px 48px;transition:background-color .4s cubic-bezier(0.25, 0.1, 0.25, 1);} .ds-status{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:9999px;font-size:.8125rem;font-weight:600;} .ds-open{background:var(--sun,#F5E211);color:var(--on-land,#17201A);} .ds-hall-name{margin:12px 0 0;font-family:'Bricolage Grotesque Variable', 'Archivo Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-stretch:96%;font-size:2rem;font-weight:760;line-height:.92;letter-spacing:-.02em;} .ds-hall-hours{margin:8px 0 0;font-size:.9375rem;font-weight:600;} .ds-coast{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:28px;} .ds-rows{list-style:none;margin:0;padding:0 0 4px;} .ds-row{display:flex;flex-direction:column;padding:10px 16px;border-bottom:1px solid var(--line,#D6E4EE);} .ds-row:last-child{border-bottom:0;} .ds-row-name{font-size:1.0625rem;font-weight:560;} .ds-row-facts{font-size:.8125rem;color:var(--ink-muted,#46504A);}"
     },
     {
       "name": "Search Field",
       "kind": "input",
-      "refersTo": "search-pill",
-      "description": "The menu search pill; form fields elsewhere are 48px, 12px radius, surface with a line-strong border.",
-      "html": "<label class=\"ds-search\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input class=\"ds-search-input\" placeholder=\"Search lunch\" aria-label=\"Search this menu\"></label>",
-      "css": ".ds-search{position:relative;display:block;max-width:420px;color:var(--ink-subtle,#908D87)}.ds-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}.ds-search-input{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;width:100%;min-height:44px;padding:0 44px;border:0;border-radius:9999px;background:var(--surface-2,#242427);color:var(--ink,#F3F1ED);font-size:1.0625rem}.ds-search-input::placeholder{color:var(--ink-subtle,#908D87)}.ds-search-input:focus{outline:2px solid var(--brand-text,#FF6B76)}"
+      "refersTo": "input-search",
+      "description": "Shallows-filled capsule, no border; brand-text outline on focus.",
+      "html": "<label class=\"ds-search\"><span class=\"ds-sr\">Search dishes</span><input class=\"ds-input\" placeholder=\"Search this menu\"></label>",
+      "css": ".ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);} .ds-input{min-height:48px;width:100%;max-width:360px;padding:0 20px;border:0;border-radius:9999px;background:var(--surface-2,#DDEBF5);color:var(--ink,#1E231F);font-family:'Archivo Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:1.0625rem;} .ds-input::placeholder{color:var(--ink-subtle,#535D57);} .ds-input:focus{outline:2px solid var(--brand-text,#2C6A0E);outline-offset:0;}"
     },
     {
-      "name": "Meal Tabs and Hall Switch",
+      "name": "Capsule Tab Bar",
       "kind": "nav",
-      "refersTo": "segmented-hall-switch",
-      "description": "Segmented hall switch over text meal tabs with a 3px coral underline on the active tab.",
-      "html": "<nav class=\"ds-nav\"><ul class=\"ds-seg\"><li><a class=\"ds-seg-i\" aria-current=\"page\" href=\"#\">Steast</a></li><li><a class=\"ds-seg-i\" href=\"#\">IV</a></li><li><a class=\"ds-seg-i\" href=\"#\">Belvidere</a></li></ul><ul class=\"ds-tabs\"><li><a class=\"ds-tab\" href=\"#\">Breakfast</a></li><li><a class=\"ds-tab\" aria-current=\"page\" href=\"#\">Lunch</a></li><li><a class=\"ds-tab\" href=\"#\">Dinner</a></li></ul></nav>",
-      "css": ".ds-nav{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;max-width:420px}.ds-nav ul{list-style:none;margin:0;padding:0;display:flex}.ds-seg{padding:4px!important;border-radius:9999px;background:var(--surface-2,#242427);margin-bottom:12px!important}.ds-seg li,.ds-tabs li{flex:1}.ds-seg-i{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:9999px;font-size:.9375rem;font-weight:500;color:var(--ink-muted,#ABA8A2);text-decoration:none;transition:color 150ms}.ds-seg-i:hover{color:var(--ink,#F3F1ED)}.ds-seg-i[aria-current]{background:var(--surface,#1A1A1C);color:var(--ink,#F3F1ED);font-weight:600;box-shadow:var(--shadow,none),0 0 0 1px var(--card-line,#262629)}.ds-tabs{border-bottom:1px solid var(--line,#2C2C30)}.ds-tab{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;font-size:1.0625rem;color:var(--ink-muted,#ABA8A2);text-decoration:none}.ds-tab:hover{color:var(--ink,#F3F1ED)}.ds-tab[aria-current]{color:var(--ink,#F3F1ED);font-weight:600}.ds-tab[aria-current]::after{content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:3px;background:var(--brand,#E0283C)}.ds-seg-i:focus-visible,.ds-tab:focus-visible{outline:2px solid var(--brand-text,#FF6B76);outline-offset:2px}"
-    },
-    {
-      "name": "Hall Status",
-      "kind": "custom",
-      "description": "Status as a 600-weight word: open green, soon amber, closed ink-subtle.",
-      "html": "<p class=\"ds-status\"><span class=\"ds-open\">Open until 10 PM</span> · Monday</p><p class=\"ds-status\"><span class=\"ds-soon\">Closing soon, 10 AM</span></p><p class=\"ds-status\"><span class=\"ds-closed\">Closed, opens 4 PM</span></p>",
-      "css": ".ds-status{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;margin:0 0 6px;font-size:.9375rem;color:var(--ink-muted,#ABA8A2)}.ds-status span{font-weight:600}.ds-open{color:var(--open,#4CD38A)}.ds-soon{color:var(--warn,#FFB340)}.ds-closed{color:var(--ink-subtle,#908D87)}"
+      "refersTo": "nav-tab-active",
+      "description": "Floating white capsule with an ink outline; the active icon sits in a land-green disc that settles on the map ease.",
+      "html": "<nav class=\"ds-tabbar\" aria-label=\"Main\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#\"><span class=\"ds-disc\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10.5 12 3l9 7.5V21H3z\"/></svg></span>Today</a><a class=\"ds-tab\" href=\"#\"><span class=\"ds-disc\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg></span>Feed</a><a class=\"ds-tab\" href=\"#\"><span class=\"ds-disc\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z\"/></svg></span>Ratings</a></nav>",
+      "css": ".ds-tabbar{display:grid;grid-template-columns:repeat(3,1fr);max-width:320px;padding:4px;border-radius:9999px;border:1.5px solid var(--card-line,#2A302B);background:var(--surface,#fff);font-family:'Archivo Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;} .ds-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:.75rem;font-weight:500;color:var(--ink-muted,#46504A);text-decoration:none;} .ds-tab:hover{color:var(--ink,#1E231F);} .ds-tab:focus-visible{outline:2px solid var(--brand-text, #2C6A0E);outline-offset:2px;border-radius:9999px;} .ds-disc{display:grid;place-items:center;width:48px;height:32px;border-radius:9999px;transform:scale(.9);transition:background-color .4s cubic-bezier(0.34, 1.4, 0.64, 1),transform .4s cubic-bezier(0.34, 1.4, 0.64, 1);} .ds-tab[aria-current=page]{color:var(--ink,#1E231F);font-weight:600;} .ds-tab[aria-current=page] .ds-disc{background:var(--land,#8ED462);color:var(--on-land,#17201A);transform:scale(1);}"
     }
   ],
   "narrative": {
-    "northStar": "The Late-Night Table",
-    "overview": "NU Dining sits on the same shelf as Resy and Beli: a near-black app by default, warm off-white type, and food presented as tappable things rather than as a document. Every menu is the same three moves: a swipeable shelf of picks, each station as one grouped card of rows, and every dish opening the same bottom sheet. Scores live in Beli-style rings whose number always carries the meaning; the ring's tint only echoes it.\n\nDensity is app-like, not editorial. Rows are 56px tall with a quiet second line, cards are 18px-rounded with hairline dividers between rows, and the type never climbs above 48px. One coral-red accent marks what you can act on and where you are. Everything else is neutral greys with a faint warm cast in dark mode and a cool cast in light mode.\n\nDark is the default appearance; light is a remembered choice. The world was built to replace an editorial \"poster\" world (red plate, run-in text, heavy 800 weights, giant billing type), and those devices are rejected here.",
+    "northStar": "The Campus Guide Map",
+    "overview": "The app is a printed campus guide map you can tap. The page is pond-blue water. Each dining hall is a lobe of flat land colour: Stetson East is green, International Village is coral and 60 Belvidere is lilac. Campus-wide content sits on sun yellow. A hall's lower edge is a wavy coastline where the water bites in, and its menu sits on solid land or on white cards set in the water. Real food photos are cropped into soft blob lobes, and they sit on the coast so they break over it. Controls are capsules. Everything is flat: the depth comes from colour, the ink outline and the photos lifting off the map, not from shadowed panels.\n\nThe density suits a phone that is opened in line, so the spacing is generous. One hall leads the page as a full-bleed land band, and the other halls follow as smaller lobe cards. The type has character on purpose: Bricolage Grotesque, set a little condensed and heavy, carries hall names and headings, and Archivo carries everything you read. Light is the default. Dark is a \"night map\" the visitor can choose, which is remembered and set before first paint. It deepens the water, dims the land slightly and keeps ink text on land.\n\nThe rejected categories are the grey app with one accent, the warm cream food app and the superseded dark \"Late-Night Table\" world. The serif menu and the red \"Lineup\" poster were also rejected.",
     "keyCharacteristics": [
-      "Dark by default (#0F0F10 ground, #1A1A1C cards); light on request, saved under `nu-dining:theme` and applied before first paint.",
-      "Grouped station cards: 18px radius, hairline row dividers, rows that open a sheet.",
-      "A horizontally swiping picks shelf whose next tile always peeks.",
-      "One bottom sheet per dish, the same anatomy everywhere.",
-      "Score rings tinted by tier, number always visible, 700 weight only there.",
-      "One coral-red accent for actions, the active tab and links.",
-      "System sans at 400, 500 and 600."
+      "Pond-blue water ground with flat land colour, one colour per hall.",
+      "Coastline edges (SVG paths) that morph between halls in 0.4s with one overshoot.",
+      "Food photos cropped into five stable blob lobes, never rectangles, on the map surfaces.",
+      "White cards with a 1.5px ink outline and no shadow.",
+      "Capsules for every control; a round ink arrow chip on primary links.",
+      "Bricolage Grotesque display at weight 760, 96% width and -0.02em tracking over Archivo text."
     ],
     "rules": [
       {
-        "name": "The One Accent Rule",
-        "body": "Coral red means \"act here\" or \"you are here\": a primary button, the active tab, a link. It never fills a card, a header or a section ground.",
+        "name": "The Ink on Land Rule",
+        "body": "Text on any land, sun or coral fill is on-land (#17201A) in both themes, never white. Every pairing measures 5.6:1 or higher, from night coral up to sun yellow at 12.5:1.",
         "section": "colors"
       },
       {
-        "name": "The Number Carries It Rule",
-        "body": "Score tint, status colour and tier colour always sit on a number or a word that says the same thing. Colour alone never carries meaning.",
+        "name": "The One Hall, One Land Rule",
+        "body": "A hall's colour is its identity everywhere: its band, its card, its feed tag and its photo tints. Stetson East is land, International Village is coral, 60 Belvidere is lilac and campus is sun. Don't give a hall another hall's colour, and don't use a land colour for decoration that has nothing to do with its hall.",
         "section": "colors"
       },
       {
-        "name": "The 600 Ceiling Rule",
-        "body": "Text tops out at 600. 700 is reserved for score numerals; nothing anywhere is heavier.",
+        "name": "The Red Flame Rule",
+        "body": "Northeastern red appears only in the logo flame. Actions are green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Display Is for Names Rule",
+        "body": "Bricolage is used for hall names, page and section titles, dish names in tiles and posts, and big numbers (vote scores). Body text, facts and controls are always Archivo.",
         "section": "typography"
       },
       {
-        "name": "The Tabular Number Rule",
-        "body": "Calories, counts, dates, scores and nutrition use tabular figures so columns of numbers hold still.",
-        "section": "typography"
-      },
-      {
-        "name": "The Tone Not Shadow Rule",
-        "body": "In dark mode a surface is raised by stepping `bg` to `surface` to `surface-2`, never by adding a shadow.",
+        "name": "The Flat Map Rule",
+        "body": "Surfaces never cast box shadows. If something needs separating, give it the ink outline, a land fill or water around it. The only shadow follows a photo lobe's own silhouette.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** default to dark and read every colour through its role token so the light appearance follows automatically.",
-      "**Do** put a station's dishes in one 18px card with hairline row dividers, and let every row open the dish sheet.",
-      "**Do** show the number inside every score ring, tinted by tier at 6.8 and 3.4.",
-      "**Do** keep coral red to primary buttons, the active tab indicator, links and the focus ring.",
-      "**Do** write status as words (\"Open until 10 PM\"), tinted `open`, `warn` or `ink-subtle`.",
-      "**Do** keep every tap target at least 44px and every pill fully rounded.",
-      "**Do** use `cubic-bezier(0.25, 0.1, 0.25, 1)` for state changes and the springs only for sheets settling and a score landing; respect reduced motion and reduced transparency."
+      "**Do** put on-land ink (#17201A) on every land, coral, lilac and sun fill, in both themes.",
+      "**Do** give each hall its own land colour on every surface that names it.",
+      "**Do** crop food photos into lobes and let the lead photo break the hall's coastline.",
+      "**Do** use the 1.5px ink outline and water for separation, and keep `--shadow` at none.",
+      "**Do** make every control a capsule at least 44px tall. Use a land-green primary on white or water, and an ink primary on the hall's own land.",
+      "**Do** say status in words inside the status capsule. Colour backs up the words.",
+      "**Do** reserve the map ease's overshoot (400ms) for map gestures: coast, tab disc, votes and the lit tile.",
+      "**Do** show stock food photos only on a strict name match, label them for illustration, and let a student photo replace them."
     ],
     "donts": [
-      "**Don't** use weights above 600 for text; 700 is only for score numerals, and 800 or 900 never.",
-      "**Don't** fill a card, section or header with coral red, or use it as a status colour.",
-      "**Don't** make \"New\" a filled badge, pill or coloured tag.",
-      "**Don't** let colour alone carry a score, status or selection; pair it with the number, the word or `aria-pressed`/`aria-current`.",
-      "**Don't** bring back the poster devices this world replaced: run-in text, billing-sized type (the unused `headliner` and `support` sizes), or caps-and-tracking labels.",
-      "**Don't** add shadows in dark mode; raise with a tone step instead.",
-      "**Don't** use `plate*` or `g1` to `g9` in new code; they are legacy aliases."
+      "**Don't** put white text on land green, coral, lilac, sun or pond.",
+      "**Don't** use Northeastern red for actions, links or status. It belongs to the logo flame.",
+      "**Don't** put box shadows on cards, sheets or menus. The only shadow is the drop shadow that follows a photo lobe.",
+      "**Don't** show a loosely matched stock photo. Use the camera lobe instead.",
+      "**Don't** set body text, facts or controls in Bricolage Grotesque.",
+      "**Don't** bring back the grey-plus-one-accent look, the warm cream look or the dark \"Late-Night Table\" look."
     ]
   }
 }

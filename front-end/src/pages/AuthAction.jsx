@@ -40,7 +40,7 @@ export default function AuthAction() {
   if (mode !== 'verifyEmail' || !code) {
     return (
       <AuthLayout title="This link doesn’t work here">
-        <Notice tone="error" title="Open the link from your NU Dining email" action={<ButtonLink to="/home">Today’s menus</ButtonLink>}>
+        <Notice tone="error" title="Open the link from your verification email" action={<ButtonLink to="/home">Today’s menus</ButtonLink>}>
           It may be incomplete. Copy the whole link from the email, or request a new one.
         </Notice>
       </AuthLayout>

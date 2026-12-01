@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Minus, PartyPopper, Plus, RefreshCw, Search, Target, Trash2 } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Check, Minus, PartyPopper, Plus, RefreshCw, Search, Target, Trash2 } from 'lucide-react';
 import { deleteLog as removeLog, getGoals, getLogs, saveGoals as storeGoals, updateLog } from '../backend/tracker';
 import { useAuth } from '../state/auth';
 import { loadMenu } from '../data/menu';
@@ -14,6 +14,9 @@ import { Field, inputClass } from '../ui/Field';
 import { PageSpinner } from '../ui/Spinner';
 import { useTokens } from '../ui/useTokens';
 import { usePageTitle } from '../lib/usePageTitle';
+import { dayState, onTarget, weekStory } from '../data/healthyDay';
+import { Confetti } from '../ui/Confetti';
+import { readJson, writeJson } from '../data/storage';
 
 const DEFAULT_GOALS = { calories_goal: 2000, protein_goal: 150, carbs_goal: 250, fat_goal: 65, fiber_goal: 25 };
 
@@ -36,10 +39,13 @@ const round = n => Math.round(n || 0);
 
 /* Progress against a goal --------------------------------------------------
  * A labelled bar per goal. The value and target are written out, so the bar
- * only adds proportion; going over the goal changes colour and says so.
+ * only adds proportion. For protein and fiber more is better, so reaching
+ * the goal turns green and says "Goal met"; for the rest, going over says so.
  */
+const AT_LEAST = ['Protein', 'Fiber'];
 function GoalBar({ label, value, goal, unit = 'g', large = false }) {
-  const over = goal > 0 && value > goal;
+  const met = AT_LEAST.includes(label) && goal > 0 && value >= goal;
+  const over = !met && goal > 0 && value > goal;
   const pct = goal > 0 ? Math.min(value / goal, 1) * 100 : 0;
   return (
     <div>
@@ -52,10 +58,11 @@ function GoalBar({ label, value, goal, unit = 'g', large = false }) {
       </div>
       <div className={`mt-2 overflow-hidden rounded-full bg-surface-2 ${large ? 'h-3' : 'h-2'}`}>
         <div
-          className={`h-full rounded-full transition-[width] duration-500 ease-apple ${over ? 'bg-warn' : 'bg-series-1'}`}
+          className={`h-full rounded-full transition-[width] duration-500 ease-apple ${met ? 'bg-land' : over ? 'bg-warn' : 'bg-series-1'}`}
           style={{ width: `${pct}%` }}
         />
       </div>
+      {met && <p className="mt-1 text-xs font-semibold text-open">Goal met</p>}
       {over && <p className="mt-1 text-xs font-medium text-warn">{round(value - goal).toLocaleString()}{unit === 'kcal' ? ' kcal' : unit} over goal</p>}
     </div>
   );
@@ -65,8 +72,10 @@ function GoalBar({ label, value, goal, unit = 'g', large = false }) {
  * Daily totals are discrete, so bars rather than an area. One series, so no
  * legend: the selected metric names it. The goal is a labelled reference line.
  */
-function HistoryChart({ data, metric, goal }) {
-  const t = useTokens(['--series-1', '--ink-muted', '--line', '--surface', '--ink']);
+function HistoryChart({ data, metric, goal, goals }) {
+  const t = useTokens(['--series-1', '--ink-muted', '--line', '--surface', '--ink', '--land', '--pond']);
+  // A day that hit the goal is drawn in land green; the table says the same in words.
+  const hit = row => (metric.key === 'calories' ? onTarget(row, goals) : goal > 0 && row[metric.key] >= goal);
   const unit = metric.unit;
 
   return (
@@ -86,6 +95,7 @@ function HistoryChart({ data, metric, goal }) {
                 <div className="rounded-xl border border-line bg-surface px-3 py-2 text-sm shadow-card">
                   <p className="text-ink-muted">{row.fullLabel}</p>
                   <p className="font-bold text-ink tabular">{row[metric.key].toLocaleString()} {unit}</p>
+                  {hit(row) && <p className="text-xs font-semibold text-open">{metric.key === 'calories' ? 'On target' : 'Goal met'}</p>}
                 </div>
               );
             }}
@@ -93,7 +103,9 @@ function HistoryChart({ data, metric, goal }) {
           {goal > 0 && (
             <ReferenceLine y={goal} stroke={t['--ink']} strokeOpacity={0.55} strokeDasharray="4 4" />
           )}
-          <Bar dataKey={metric.key} fill={t['--series-1']} radius={[4, 4, 0, 0]} maxBarSize={36} isAnimationActive={false} />
+          <Bar dataKey={metric.key} fill={t['--pond']} radius={[10, 10, 4, 4]} maxBarSize={36} isAnimationActive={false}>
+            {data.map(row => <Cell key={row.date} fill={hit(row) ? t['--land'] : t['--pond']} />)}
+          </Bar>
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -104,12 +116,12 @@ function Stepper({ value, onChange, label, min = 0.5, max = 10 }) {
   return (
     <div className="flex shrink-0 items-center rounded-xl border border-line" role="group" aria-label={`${label} servings`}>
       <button type="button" onClick={() => onChange(Math.max(min, value - 0.5))} disabled={value <= min}
-        className="grid size-10 place-items-center rounded-l-xl text-ink-muted hover:bg-surface-2 hover:text-ink disabled:opacity-40" aria-label="Fewer servings">
+        className="grid size-11 place-items-center rounded-l-full text-ink-muted hover:bg-surface-2 hover:text-ink disabled:opacity-40" aria-label="Fewer servings">
         <Minus className="size-4" aria-hidden="true" />
       </button>
       <span className="w-9 text-center text-sm font-bold tabular" aria-live="polite">{value}×</span>
       <button type="button" onClick={() => onChange(Math.min(max, value + 0.5))} disabled={value >= max}
-        className="grid size-10 place-items-center rounded-r-xl text-ink-muted hover:bg-surface-2 hover:text-ink disabled:opacity-40" aria-label="More servings">
+        className="grid size-11 place-items-center rounded-r-full text-ink-muted hover:bg-surface-2 hover:text-ink disabled:opacity-40" aria-label="More servings">
         <Plus className="size-4" aria-hidden="true" />
       </button>
     </div>
@@ -117,6 +129,41 @@ function Stepper({ value, onChange, label, min = 0.5, max = 10 }) {
 }
 
 /* Page ------------------------------------------------------------------------ */
+
+/**
+ * The week as seven days you can read at a glance: a green disc with a tick
+ * for an on-target day, an outline for a day with food logged, a dashed ring
+ * for nothing yet. Every disc says its state to screen readers.
+ */
+function WeekStrip({ rows, goals }) {
+  const story = weekStory(rows, goals);
+  const WORD = { target: 'on target', logged: 'logged, not on target', empty: 'nothing logged' };
+  return (
+    <div>
+      <p className="font-display text-2xl font-[700] leading-tight tracking-[-0.02em]">{story.title}</p>
+      <p className="mt-1 text-sm text-ink-muted">{story.line}</p>
+      <ol className="mt-4 grid grid-cols-7 gap-1.5">
+        {rows.map(row => {
+          const st = dayState(row, goals);
+          return (
+            <li key={row.date} className="flex flex-col items-center gap-1.5">
+              <span
+                aria-label={`${row.fullLabel}: ${WORD[st]}`}
+                role="img"
+                className={`grid aspect-square w-full max-w-11 place-items-center rounded-full transition-transform duration-[400ms] ease-map
+                  ${st === 'target' ? 'bg-land text-on-land' : st === 'logged' ? 'border-[2px] border-pond bg-pond-soft' : 'border-[2px] border-dashed border-line-strong/60'}`}
+              >
+                {st === 'target' && <Check className="size-5" strokeWidth={3} aria-hidden="true" />}
+              </span>
+              <span className={`text-xs tabular ${row.label === 'Today' ? 'font-semibold text-ink' : 'text-ink-muted'}`}>{row.label === 'Today' ? 'Today' : row.label}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-3 text-xs text-ink-muted">On target: calories within 85–110% of your goal and your protein goal met.</p>
+    </div>
+  );
+}
 
 export default function Tracker() {
   usePageTitle('Nutrition tracker');
@@ -180,14 +227,19 @@ export default function Tracker() {
     fiber: acc.fiber + (Number(e.fiber_g) || 0),
   }), { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 }), [logs]);
 
-  // Celebrate once, when calories first cross the goal during this visit.
-  const wasAbove = useRef(null);
+  // Celebrate the first time today's totals land on target: calories near
+  // the goal and protein met (not merely "ate the calorie number"). Once a
+  // day per account, remembered on this device.
+  const healthy = onTarget(totals, goals);
+  const [confetti, setConfetti] = useState(false);
   useEffect(() => {
-    if (status !== 'ready' || goals.calories_goal <= 0) return;
-    const above = totals.calories >= goals.calories_goal;
-    if (wasAbove.current === false && above) setCelebrate(true);
-    wasAbove.current = above;
-  }, [totals.calories, goals.calories_goal, status]);
+    if (status !== 'ready' || !healthy || !user) return;
+    const key = `celebrated:${user.id}`;
+    if (readJson(key) === today) return;
+    writeJson(key, today);
+    setCelebrate(true);
+    setConfetti(true);
+  }, [healthy, status, user, today]);
 
   async function saveGoals(event) {
     event?.preventDefault();
@@ -261,12 +313,17 @@ export default function Tracker() {
       </PageHeader>
 
       {saveError && <Notice tone="error" role="alert" className="mb-4" title={saveError} />}
+      <Confetti fire={confetti} onDone={() => setConfetti(false)} />
       {celebrate && (
-        <Notice tone="success" role="status" className="mb-4" title="Daily calorie goal reached"
+        <Notice tone="success" role="status" className="mb-4 animate-pop" title="You hit today’s goals"
           action={<Button size="sm" variant="secondary" onClick={() => setCelebrate(false)}><PartyPopper className="size-4" aria-hidden="true" /> Nice</Button>}>
-          You hit {goals.calories_goal.toLocaleString()} kcal today.
+          {Math.round(totals.calories).toLocaleString()} kcal of {goals.calories_goal.toLocaleString()}, with {Math.round(totals.protein)} g protein. A balanced day.
         </Notice>
       )}
+
+      <Card as="section" aria-label="Your week" className="mb-4 p-5 sm:p-6">
+        <WeekStrip rows={weekRows} goals={goals} />
+      </Card>
 
       <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
         <Card className="p-5 sm:p-6">
@@ -299,16 +356,17 @@ export default function Tracker() {
               Goal {goals[metric.goalKey].toLocaleString()} {metric.unit}
             </p>
           )}
-          <HistoryChart data={weekRows} metric={metric} goal={goals[metric.goalKey]} />
+          <HistoryChart data={weekRows} metric={metric} goal={goals[metric.goalKey]} goals={goals} />
           <details className="mt-2 text-sm">
-            <summary className="inline-flex min-h-10 items-center font-semibold text-brand-text">View as table</summary>
+            <summary className="inline-flex min-h-11 items-center font-semibold text-brand-text">View as table</summary>
             <table className="mt-2 w-full text-left tabular">
-              <thead className="text-ink-muted"><tr><th className="py-1 font-semibold">Day</th>{METRICS.map(m => <th key={m.key} className="py-1 text-right font-semibold">{m.label}</th>)}</tr></thead>
+              <thead className="text-ink-muted"><tr><th className="py-1 font-semibold">Day</th>{METRICS.map(m => <th key={m.key} className="py-1 text-right font-semibold">{m.label}</th>)}<th className="py-1 text-right font-semibold">On target</th></tr></thead>
               <tbody>
                 {weekRows.map(row => (
                   <tr key={row.date} className="border-t border-line">
                     <td className="py-1.5">{row.fullLabel}</td>
                     {METRICS.map(m => <td key={m.key} className="py-1.5 text-right">{row[m.key].toLocaleString()}</td>)}
+                    <td className="py-1.5 text-right">{onTarget(row, goals) ? 'Yes' : 'No'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -359,7 +417,7 @@ export default function Tracker() {
                           <Stepper label={entry.food_name} value={logQtys[entry.id] ?? 1} onChange={qty => updateQty(entry.id, qty)} />
                         )}
                         <button type="button" onClick={() => deleteLog(entry.id)} aria-label={`Remove ${entry.food_name}`}
-                          className="grid size-10 shrink-0 place-items-center rounded-xl text-ink-muted hover:bg-brand-soft hover:text-brand-text">
+                          className="grid size-11 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-brand-soft hover:text-brand-text">
                           <Trash2 className="size-4" aria-hidden="true" />
                         </button>
                       </li>
@@ -448,7 +506,7 @@ function AddFoodDialog({ open, onClose, userId, onLogged }) {
       <div role="group" aria-label="Source" className="mb-4 flex rounded-xl bg-surface-2 p-1">
         {[['dining', 'Dining menu'], ['manual', 'Enter manually']].map(([key, label]) => (
           <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)}
-            className={`min-h-10 flex-1 rounded-lg text-sm font-semibold transition-colors ${tab === key ? 'bg-surface text-ink shadow-card' : 'text-ink-muted hover:text-ink'}`}>
+            className={`min-h-11 flex-1 rounded-full text-sm font-semibold transition-colors ${tab === key ? 'bg-surface text-ink shadow-card' : 'text-ink-muted hover:text-ink'}`}>
             {label}
           </button>
         ))}
@@ -459,7 +517,7 @@ function AddFoodDialog({ open, onClose, userId, onLogged }) {
         <div className="flex gap-2">
           {LOG_MEALS.map(m => (
             <button key={m} type="button" aria-pressed={mealTag === m} onClick={() => setMealTag(m)}
-              className={`min-h-10 rounded-full border px-4 text-sm font-semibold ${mealTag === m ? 'border-ink bg-ink text-bg' : 'border-line text-ink-muted hover:text-ink'}`}>
+              className={`min-h-11 rounded-full border-[1.5px] px-4 text-sm font-semibold ${mealTag === m ? 'border-ink bg-sun text-on-land' : 'border-line text-ink-muted hover:text-ink'}`}>
               {titleCase(m)}
             </button>
           ))}

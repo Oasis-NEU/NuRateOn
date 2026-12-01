@@ -3,7 +3,7 @@
  *
  *   users/{uid}.ranks              { loved: [dishId…], fine: […], disliked: […] }  best first
  *   users/{uid}/rankings/{dishId}  { bucket, name, hall, station, course, rankedAt }
- *   dishes/{dishId}                { name, hall, loved, fine, disliked }            public counters
+ *   dishes/{dishId}                { name, hall, loved, fine, disliked, at }        public counters
  *
  * A ranking is written as one batch (your ranking, your list order, the
  * dish's counters) because the security rules only accept a counter change
@@ -40,7 +40,7 @@ export async function getMyRanks(uid) {
  * Rank (or re-rank) a dish. `dish` is { id, name, hall, station, course };
  * `previous` is the bucket it was in before, or null.
  */
-export async function saveRanking(uid, { dish, bucket, insertAt, previous, ranks }) {
+export async function saveRanking(uid, { dish, bucket, insertAt, previous, ranks, stamp = true }) {
   const { db: store, dbApi } = await db();
   const batch = dbApi.writeBatch(store);
   const nextRanks = placeIn(ranks, dish.id, bucket, insertAt);
@@ -50,7 +50,8 @@ export async function saveRanking(uid, { dish, bucket, insertAt, previous, ranks
   });
   batch.set(dbApi.doc(store, 'users', uid), { ranks: nextRanks }, { merge: true });
   if (previous !== bucket) {
-    const counters = { name: dish.name, hall: dish.hall, [bucket]: dbApi.increment(1) };
+    // `at` marks when the dish was last ranked, for "Top this week".
+    const counters = { name: dish.name, hall: dish.hall, ...(stamp ? { at: Date.now() } : {}), [bucket]: dbApi.increment(1) };
     if (previous) counters[previous] = dbApi.increment(-1);
     batch.set(dbApi.doc(store, 'dishes', dish.id), counters, { merge: true });
     // A public note carries its ranking's label; move it in the same write.
@@ -60,7 +61,13 @@ export async function saveRanking(uid, { dish, bucket, insertAt, previous, ranks
       if (note?.exists()) batch.set(noteRef, { bucket }, { merge: true });
     }
   }
-  await batch.commit();
+  try {
+    await batch.commit();
+  } catch (err) {
+    // A database still on older rules refuses the `at` stamp; rank without it.
+    if (err?.code !== 'permission-denied' || previous === bucket) throw err;
+    return saveRanking(uid, { dish, bucket, insertAt, previous, ranks, stamp: false });
+  }
   invalidate([dish.id]);
   return nextRanks;
 }
@@ -112,4 +119,27 @@ export async function getDishStats(ids) {
     }
   }
   return out;
+}
+
+/* Top this week -------------------------------------------------------------- */
+
+const TOP_MS = 10 * 60 * 1000;
+let topCache = null;
+
+/**
+ * Dishes ranked in the last seven days, with their campus counters, newest
+ * first. At most 150 reads, cached ten minutes.
+ */
+export async function getRecentlyRankedDishes() {
+  const fb = await firebase();
+  if (!fb) return [];
+  if (topCache && Date.now() - topCache.at < TOP_MS) return topCache.data;
+  const { db: store, dbApi } = fb;
+  const since = Date.now() - 7 * 86400000;
+  const snap = await dbApi.getDocs(dbApi.query(
+    dbApi.collection(store, 'dishes'), dbApi.where('at', '>=', since), dbApi.orderBy('at', 'desc'), dbApi.limit(150),
+  ));
+  const data = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  topCache = { at: Date.now(), data };
+  return data;
 }
