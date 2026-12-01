@@ -12,6 +12,10 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     function signedIn() { return request.auth != null; }
+    // A client timestamp (ms) within five minutes of the server's clock.
+    function nearNow(ms) {
+      return ms > request.time.toMillis() - 300000 && ms < request.time.toMillis() + 300000;
+    }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
     function isNU() {
       return signedIn()
@@ -51,6 +55,36 @@ service cloud.firestore {
       }
     }
 
+    // Your want-to-try list.
+    match /users/{uid}/wants/{dishId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isNU()
+        && request.resource.data.keys().hasOnly(['name', 'hall', 'station', 'addedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 200
+        && request.resource.data.hall is string && request.resource.data.hall.size() <= 64
+        && request.resource.data.station is string && request.resource.data.station.size() <= 120
+        && request.resource.data.addedAt is int;
+    }
+
+    // Which feed posts are yours. Posts themselves store no uid, so this
+    // private marker is the only link between you and what you posted.
+    match /users/{uid}/posts/{postId} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && isNU()
+        && request.resource.data.keys().hasOnly(['createdAt'])
+        && existsAfter(postPath(postId))
+        && getAfter(postPath(postId)).data.createdAt == request.resource.data.createdAt;
+    }
+
+    // One post per 30 seconds: every post must carry the time written here.
+    match /users/{uid}/limits/{kind} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isNU() && kind == 'post'
+        && request.resource.data.keys().hasOnly(['at'])
+        && request.resource.data.at is int && nearNow(request.resource.data.at)
+        && (resource == null || request.resource.data.at >= resource.data.at + 30000);
+    }
+
     function validRanking(d) {
       return d.keys().hasOnly(['bucket', 'name', 'hall', 'station', 'course', 'rankedAt'])
         && isBucket(d.bucket)
@@ -80,7 +114,8 @@ service cloud.firestore {
     match /dishes/{dishId} {
       allow read: if true;
       allow create, update: if isNU()
-        && request.resource.data.keys().hasOnly(['name', 'hall', 'loved', 'fine', 'disliked'])
+        && request.resource.data.keys().hasOnly(['name', 'hall', 'loved', 'fine', 'disliked', 'at'])
+        && dishAtOk(request.resource.data)
         && request.resource.data.get('loved', 0) >= 0
         && request.resource.data.get('fine', 0) >= 0
         && request.resource.data.get('disliked', 0) >= 0
@@ -95,6 +130,14 @@ service cloud.firestore {
         allow create, update: if isOwner(uid) && isNU() && validNote(dishId, uid, request.resource.data);
         allow delete: if isOwner(uid);
       }
+    }
+
+    // 'at' (when a dish was last ranked, for "Top this week") is either left
+    // as it was or set to now.
+    function dishAtOk(d) {
+      return !('at' in d)
+        || (resource != null && d.at == resource.data.get('at', null))
+        || (d.at is int && nearNow(d.at));
     }
 
     // The campus feed reads every dish's notes at once.
@@ -144,6 +187,102 @@ service cloud.firestore {
         && d.get('email', '') is string && d.get('email', '').size() <= 120
         && (d.get('uid', null) == null || (signedIn() && d.uid == request.auth.uid))
         && d.createdAt is int;
+    }
+
+    // ---- Public: the campus feed ------------------------------------------
+    // Anonymous posts about the halls, voted up or down. A post hides itself
+    // in the app at a score of -5 or 3 reports. Counters only move with the
+    // writer's own vote or report in the same batch.
+    function postPath(id) { return /databases/$(database)/documents/posts/$(id); }
+    function markerPath(uid, id) { return /databases/$(database)/documents/users/$(uid)/posts/$(id); }
+    function limitPath(uid) { return /databases/$(database)/documents/users/$(uid)/limits/post; }
+    function votePath(id, uid) { return /databases/$(database)/documents/posts/$(id)/votes/$(uid); }
+    function reportPath(id, uid) { return /databases/$(database)/documents/posts/$(id)/reports/$(uid); }
+    function photoPath(id) { return /databases/$(database)/documents/photos/$(id); }
+
+    function validPost(id, d) {
+      return d.keys().hasOnly(['hall', 'text', 'dishId', 'dish', 'thumb', 'hasPhoto', 'up', 'down', 'score', 'reports', 'createdAt'])
+        && d.hall in ['stetson-east', 'international-village', '60-belvidere', 'campus']
+        && d.text is string && d.text.size() <= 280
+        && d.hasPhoto is bool
+        && (d.text.size() >= 1 || d.hasPhoto)
+        && (!d.hasPhoto || existsAfter(photoPath(id)))
+        && d.dishId is string && d.dishId.size() <= 200
+        && d.dish is string && d.dish.size() <= 200
+        && d.thumb is string && d.thumb.size() <= 20000
+        && d.up == 0 && d.down == 0 && d.score == 0 && d.reports == 0
+        && d.createdAt is int && nearNow(d.createdAt)
+        && existsAfter(markerPath(request.auth.uid, id))
+        && getAfter(limitPath(request.auth.uid)).data.at == d.createdAt;
+    }
+
+    function voteOf(path, after) {
+      return after ? (existsAfter(path) ? getAfter(path).data.v : 0) : (exists(path) ? get(path).data.v : 0);
+    }
+
+    // The post's counters after this batch moved exactly as the writer's own
+    // vote (was -> now) and first report say.
+    function postCountersMove(id) {
+      let vp = votePath(id, request.auth.uid);
+      let rp = reportPath(id, request.auth.uid);
+      let was = voteOf(vp, false);
+      let now = voteOf(vp, true);
+      let newReport = !exists(rp) && existsAfter(rp);
+      let a = request.resource.data;
+      let b = resource.data;
+      return (was != now || newReport)
+        && a.up == b.up + (now == 1 ? 1 : 0) - (was == 1 ? 1 : 0)
+        && a.down == b.down + (now == -1 ? 1 : 0) - (was == -1 ? 1 : 0)
+        && a.score == a.up - a.down
+        && a.reports == b.reports + (newReport ? 1 : 0);
+    }
+
+    // Seen from a vote or report document: its post's counters moved with it.
+    function postMovedFor(id, was, now, newReport) {
+      let a = getAfter(postPath(id)).data;
+      let b = get(postPath(id)).data;
+      return a.up == b.up + (now == 1 ? 1 : 0) - (was == 1 ? 1 : 0)
+        && a.down == b.down + (now == -1 ? 1 : 0) - (was == -1 ? 1 : 0)
+        && a.reports == b.reports + (newReport ? 1 : 0);
+    }
+
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if isNU() && validPost(postId, request.resource.data);
+      allow update: if isNU()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['up', 'down', 'score', 'reports'])
+        && postCountersMove(postId);
+      allow delete: if signedIn() && exists(markerPath(request.auth.uid, postId));
+
+      match /votes/{uid} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isNU()
+          && request.resource.data.keys().hasOnly(['v']) && request.resource.data.v in [1, -1]
+          && postMovedFor(postId, 0, request.resource.data.v, false);
+        allow update: if isOwner(uid) && isNU()
+          && request.resource.data.keys().hasOnly(['v']) && request.resource.data.v in [1, -1]
+          && postMovedFor(postId, resource.data.v, request.resource.data.v, false);
+        allow delete: if isOwner(uid) && postMovedFor(postId, resource.data.v, 0, false);
+      }
+
+      match /reports/{uid} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isNU()
+          && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at is int
+          && postMovedFor(postId, voteOf(votePath(postId, uid), false), voteOf(votePath(postId, uid), true), true);
+      }
+    }
+
+    // A post's full photo, compressed in the browser (about 100 to 250 KB).
+    match /photos/{postId} {
+      allow read: if true;
+      allow create: if isNU()
+        && request.resource.data.keys().hasOnly(['data', 'createdAt'])
+        && request.resource.data.data is string && request.resource.data.data.size() <= 900000
+        && request.resource.data.createdAt is int
+        && existsAfter(markerPath(request.auth.uid, postId))
+        && getAfter(postPath(postId)).data.hasPhoto == true;
+      allow delete: if signedIn() && exists(markerPath(request.auth.uid, postId));
     }
 
     // ---- Public: Steast vs IV votes ---------------------------------------
