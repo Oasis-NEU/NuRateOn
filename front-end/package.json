@@ -13,6 +13,8 @@
         "emulators": "firebase emulators:start --only auth,firestore --project demo-nu-dining --config ../firebase.json"
     },
     "dependencies": {
+        "@fontsource-variable/archivo": "^5.2.5",
+        "@fontsource-variable/bricolage-grotesque": "^5.2.8",
         "@supabase/supabase-js": "^2.81.0",
         "@tailwindcss/vite": "^4.1.17",
         "firebase": "13.1.0",

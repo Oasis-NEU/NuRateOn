@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
+import { Bookmark, ChevronRight } from 'lucide-react';
 import { useHours } from '../state/hours';
 import { useAuth } from '../state/auth';
 import { StatusText } from '../ui/HallStatus';
@@ -19,6 +19,11 @@ import { MenuContext } from '../ui/menu/menuContext';
 import { useCampusScores, useRanks } from '../state/ranks';
 import { dishId } from '../data/ranking';
 import { usePageTitle } from '../lib/usePageTitle';
+import { ArrowChip, HallLand, StatusCapsule } from '../ui/map/Map';
+import { DishImage } from '../ui/map/DishImage';
+import { useHallPhotos } from '../ui/community/useHallPhotos';
+import { useWants } from '../state/wants';
+import { FeedStrip } from '../ui/community/FeedStrip';
 
 /**
  * The meal worth previewing for a hall: the one being served now, or, when
@@ -73,7 +78,7 @@ function useHallPicks(hallSlug, target) {
   return state;
 }
 
-function HallColumn({ hall, now }) {
+function HallColumn({ hall, now, lead = false }) {
   const today = hall.days[0];
   const status = describeStatus(hall.days, now);
   const slots = today && !today.closed ? mergeSlots(today.slots) : [];
@@ -102,44 +107,106 @@ function HallColumn({ hall, now }) {
     const ordered = best ? [best.d, ...base.filter(d => d.id !== best.d.id)] : base;
     return ordered.slice(0, 3).map(item => ({ ...item, stationLabel: labels.get(item.station) ?? item.station }));
   }, [result, curated, fresh.keys, scores, hall.slug]);
-  const menuContext = useMemo(() => ({ hall: hall.slug, scores, mine, rank: null }), [hall.slug, scores, mine]);
+  const photos = useHallPhotos(hall.slug);
+  const menuContext = useMemo(() => ({ hall: hall.slug, scores, mine, rank: null, photos }), [hall.slug, scores, mine, photos]);
+
+  // Dishes from your want-to-try list on this meal.
+  const { wants } = useWants();
+  const wanted = useMemo(() => {
+    if (!curated || !Object.keys(wants).length) return [];
+    return curated.stations.flatMap(st => st.dishes).filter(d => wants[dishId(hall.slug, d.name)]).map(d => d.name);
+  }, [curated, wants, hall.slug]);
 
   const meal = result?.period?.name ?? null;
   const menuLink = `/menu/${hall.slug}${result?.period?.slug ? `/${result.period.slug}` : ''}`;
   const tomorrowLink = `/menu/${hall.slug}?date=${addDays(campusDate(), 1)}`;
   const hours = slots.length
-    ? <>Today {slots.map((sl, i) => <span key={sl.opens} className="whitespace-nowrap">{i > 0 && ', '}{shortTime(sl.opens)}–{shortTime(sl.closes)}</span>)}</>
+    ? <>{slots.map((sl, i) => <span key={sl.opens} className="whitespace-nowrap">{i > 0 && ', '}{shortTime(sl.opens)}–{shortTime(sl.closes)}</span>)} today</>
     : 'Closed today';
   const mealLine = meal ? (target?.upcoming ? `${meal} from ${shortTime(target.upcoming)}` : meal) : null;
 
+  const leadPhoto = picks[0] ? (
+    <DishImage name={picks[0].name} hall={hall.slug} studentThumb={photos[dishId(hall.slug, picks[0].name)]?.thumb} size="full"
+      className={lead ? 'absolute -bottom-10 right-3 z-10 size-36 drop-shadow-[0_10px_16px_rgb(0_0_0/0.22)] sm:-bottom-24 sm:right-[max(1.5rem,calc(50vw-36rem+1.5rem))] sm:size-72' : 'relative z-10 -mb-16 -mr-1 size-28 shrink-0 drop-shadow-[0_6px_10px_rgb(0_0_0/0.18)]'} />
+  ) : null;
+  const wantLine = wanted.length > 0 && (
+    <p className="mt-3 flex items-start gap-2 rounded-2xl bg-sun-soft px-3 py-2.5 text-sm">
+      <Bookmark className="mt-0.5 size-4 shrink-0" fill="currentColor" aria-hidden="true" />
+      <span><span className="font-semibold">On your want-to-try list:</span> {wanted.slice(0, 3).join(', ')}{wanted.length > 3 && ` and ${wanted.length - 3} more`}</span>
+    </p>
+  );
+  const rows = loading ? (
+    <div className="space-y-3 px-4 pb-4" aria-hidden="true">{[0, 1, 2].map(i => <Skeleton key={i} className="h-10 w-full" />)}</div>
+  ) : picks.length ? (
+    <ul>{(lead ? picks : picks.slice(0, 2)).map(item => <DishRow key={item.id} item={item} showStation to={menuLink} />)}</ul>
+  ) : (
+    <p className="px-5 py-4 text-sm text-ink-muted">{target ? hall.description : 'No more meals today.'}</p>
+  );
+  // On its own land the button is ink; on a white card it is land green.
+  const menuButton = (
+    <Link to={target ? menuLink : tomorrowLink} className={`inline-flex min-h-12 items-center gap-3 rounded-full py-2 pl-5 pr-2 text-sm font-semibold transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.97] ${lead ? 'bg-on-land text-white' : 'bg-land text-on-land'}`}>
+      {target ? (meal ? `${meal} menu` : 'Menus') : 'Tomorrow’s menu'} <ArrowChip className={lead ? '!bg-white !text-on-land' : ''} />
+    </Link>
+  );
+
+  // The hall worth walking to now owns the page: a full-bleed land band whose
+  // coast the lead dish breaks over, like the menu page's header.
+  if (lead) {
+    return (
+      <MenuContext.Provider value={menuContext}>
+        <section aria-labelledby={`hall-${hall.slug}`}>
+          <HallLand hall={hall.slug} water="var(--bg)" className="-mx-4 pb-14 pt-6 sm:-mx-6 sm:pb-16 sm:pt-10 lg:mx-[calc(50%-50vw)]">
+            <div className="mx-auto flex max-w-6xl items-start justify-between gap-4 px-4 sm:px-6">
+              <div className="min-w-0">
+                <StatusCapsule status={status} />
+                <h2 id={`hall-${hall.slug}`} className="mt-3 font-display text-[3.25rem] font-[760] leading-[0.9] sm:text-[5rem]">
+                  <Link to={menuLink} className="decoration-[3px] underline-offset-[6px] hover:underline">{hall.name}</Link>
+                </h2>
+                <p className="mt-2 text-base font-semibold tabular sm:mt-3">{hours}</p>
+                {today?.estimated && <p className="text-sm">Usual hours</p>}
+                <div className="mt-4 flex sm:mt-5 flex-wrap items-center gap-2">
+                  {menuButton}
+                  <DirectionsLink hall={hallBySlug(hall.slug) ?? hall} className="!hidden !border-on-land bg-white !text-on-land hover:!bg-white/80 sm:!inline-flex" />
+                </div>
+              </div>
+              {leadPhoto}
+            </div>
+          </HallLand>
+          <div className="mt-4 overflow-hidden rounded-card border-[1.5px] border-card-line bg-surface sm:mt-10">
+            <div className="px-5 pb-1 pt-4">
+              {mealLine && <p className="pr-36 font-display text-xl font-[700] sm:pr-72">{mealLine} at {hall.shortName ?? hall.name}</p>}
+              {wantLine}
+            </div>
+            {rows}
+          </div>
+        </section>
+      </MenuContext.Provider>
+    );
+  }
+
   return (
     <MenuContext.Provider value={menuContext}>
-      <section aria-labelledby={`hall-${hall.slug}`} className="flex flex-col overflow-hidden rounded-card border border-card-line bg-surface shadow-card">
-        <div className="px-4 pb-3 pt-4">
-          <h2 id={`hall-${hall.slug}`} className="text-xl font-semibold">
-            <Link to={menuLink} className="hover:underline">{hall.name}</Link>
-          </h2>
-          <p className="mt-1 text-sm">
-            <StatusText status={status} />
-            <span className="text-ink-muted tabular">{' · '}{hours}{today?.estimated && ' (usual hours)'}</span>
-          </p>
-          {mealLine && <p className="mt-3 text-sm font-semibold text-ink-muted">{mealLine}</p>}
+      <section aria-labelledby={`hall-${hall.slug}`} className="flex flex-col overflow-hidden rounded-card border-[1.5px] border-card-line bg-surface">
+        <HallLand hall={hall.slug} className="px-5 pb-12 pt-5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <StatusCapsule status={status} />
+              <h2 id={`hall-${hall.slug}`} className="mt-3 font-display text-[2rem] font-[760] leading-[0.92]">
+                <Link to={menuLink} className="decoration-2 underline-offset-4 hover:underline">{hall.name}</Link>
+              </h2>
+              <p className="mt-2 text-sm font-semibold tabular">{hours}</p>
+              {today?.estimated && <p className="text-xs">Usual hours</p>}
+            </div>
+            {leadPhoto}
+          </div>
+        </HallLand>
+        <div className="px-5 pb-1 pt-2">
+          {mealLine && <p className="font-display text-lg font-[700]">{mealLine}</p>}
+          {wantLine}
         </div>
-
-        {loading ? (
-          <div className="space-y-3 px-4 pb-4" aria-hidden="true">{[0, 1, 2].map(i => <Skeleton key={i} className="h-10 w-full" />)}</div>
-        ) : picks.length ? (
-          <ul className="border-t border-line">
-            {picks.map(item => <DishRow key={item.id} item={item} showStation to={menuLink} />)}
-          </ul>
-        ) : (
-          <p className="border-t border-line px-4 py-4 text-sm text-ink-muted">{target ? hall.description : 'No more meals today.'}</p>
-        )}
-
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 border-t border-line px-4">
-          <Link to={target ? menuLink : tomorrowLink} className="inline-flex min-h-12 items-center gap-1 text-sm font-semibold text-brand-text hover:underline">
-            {target ? (meal ? `Full ${meal.toLowerCase()} menu` : 'Menus') : 'Tomorrow’s menu'} <ChevronRight className="size-4" aria-hidden="true" />
-          </Link>
+        {rows}
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 px-4 pb-4 pt-2">
+          {menuButton}
           <DirectionsLink hall={hallBySlug(hall.slug) ?? hall} />
         </div>
       </section>
@@ -172,7 +239,8 @@ export function Home() {
           ? 'All three dining halls are closed right now.'
           : openCount === halls.length
             ? 'All three dining halls are open right now.'
-            : `${openCount} of the ${halls.length} dining halls are open right now.`}
+            : `${openCount} of the ${halls.length} dining halls are open right now.`}{' '}
+        <Link to="/hours" className="whitespace-nowrap font-semibold text-brand-text hover:underline">All hours</Link>
       </PageHeader>
 
       {(source === 'bundled' || source === 'server') && (
@@ -184,9 +252,13 @@ export function Home() {
       <NoHoursNotice className="mb-6" />
 
       {/* Open halls first, so the one worth walking to now leads. */}
-      <div className="grid gap-4 md:grid-cols-3">
-        {ordered.map(hall => <HallColumn key={hall.slug} hall={hall} now={now} />)}
+      {ordered[0] && <HallColumn key={ordered[0].slug} hall={ordered[0]} now={now} lead />}
+      <h2 className="mb-3 mt-10 font-display text-[1.75rem] font-[700] leading-none">The other halls</h2>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {ordered.slice(1).map(hall => <HallColumn key={hall.slug} hall={hall} now={now} />)}
       </div>
+
+      <FeedStrip />
 
       <AccountLine />
     </>

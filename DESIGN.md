@@ -1,381 +1,350 @@
 ---
-name: NU Dining
-description: Northeastern's dining halls as a dark food app, with grouped station cards, a picks shelf, one sheet per dish and score rings.
+name: NURateOn
+description: Northeastern's dining halls as a campus guide map, with each hall a lobe of flat land colour on pond-blue water and the menu living inside it.
 colors:
-  brand: "#E0283C"
-  brand-ink: "#FFFFFF"
-  brand-soft: "#3A1A1E"
-  brand-text: "#FF6B76"
-  bg: "#0F0F10"
-  surface: "#1A1A1C"
-  surface-2: "#242427"
-  surface-3: "#2E2E32"
-  ink: "#F3F1ED"
-  ink-muted: "#ABA8A2"
-  ink-subtle: "#908D87"
-  line: "#2C2C30"
-  line-strong: "#6E6C68"
-  card-line: "#262629"
-  score-high: "#4CD38A"
-  score-mid: "#E8B54A"
-  score-low: "#FF7A7A"
-  open: "#4CD38A"
-  open-soft: "#10291B"
-  warn: "#FFB340"
-  warn-soft: "#33240C"
-  danger: "#FF8792"
-  danger-soft: "#3A1519"
-  gold: "#E8B64C"
-  gold-soft: "#33280F"
-  series-1: "#3987e5"
+  water: "#EAF3FA"
+  surface: "#FFFFFF"
+  surface-2: "#DDEBF5"
+  surface-3: "#CBDFEE"
+  ink: "#1E231F"
+  ink-muted: "#46504A"
+  ink-subtle: "#535D57"
+  line: "#D6E4EE"
+  line-strong: "#6B7A82"
+  card-line: "#2A302B"
+  land: "#8ED462"
+  coral: "#FF705D"
+  lilac: "#D2B0FF"
+  sun: "#F5E211"
+  pond: "#2BA0FF"
+  land-soft: "#DCF3CC"
+  coral-soft: "#FFE0DA"
+  lilac-soft: "#EFE3FF"
+  sun-soft: "#FCF6B8"
+  pond-soft: "#D3EAFF"
+  on-land: "#17201A"
+  on-land-muted: "#2F3A33"
+  nu-red: "#D41F35"
+  brand-text: "#2C6A0E"
+  score-high: "#1C7010"
+  score-mid: "#8A5E00"
+  score-low: "#C42E1F"
+  danger: "#B3261A"
+  warn: "#9A4D00"
+  series-1: "#1A6FB8"
+  night-water: "#0C1820"
+  night-surface: "#14232C"
+  night-surface-2: "#1C2F3A"
+  night-ink: "#EEF3EC"
+  night-ink-muted: "#AEBCB4"
+  night-card-line: "#71858F"
+  night-land: "#84C95A"
+  night-coral: "#F7695A"
+  night-lilac: "#C4A1F5"
+  night-sun: "#EAD80F"
+  night-brand-text: "#A5DF7E"
 typography:
   display:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 600
-    lineHeight: 1.08
+    fontFamily: "Bricolage Grotesque Variable, Archivo Variable, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "5rem"
+    fontWeight: 760
+    lineHeight: 0.9
     letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 96"
   headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "2rem"
-    fontWeight: 600
-    lineHeight: 1.15
+    fontFamily: "Bricolage Grotesque Variable, Archivo Variable, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "3rem"
+    fontWeight: 760
+    lineHeight: 0.98
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 600
-    lineHeight: 1.3
+    fontFamily: "Bricolage Grotesque Variable, Archivo Variable, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 700
+    lineHeight: 1
     letterSpacing: "-0.02em"
-  title-sm:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+  title-small:
+    fontFamily: "Bricolage Grotesque Variable, Archivo Variable, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
     fontSize: "1.25rem"
-    fontWeight: 600
-    lineHeight: 1.35
+    fontWeight: 700
+    lineHeight: 1.05
     letterSpacing: "-0.02em"
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Archivo Variable, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.5
-  dish-name:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+  body-strong:
+    fontFamily: "Archivo Variable, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.0625rem"
-    fontWeight: 500
+    fontWeight: 560
     lineHeight: 1.375
-  subhead:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+  control:
+    fontFamily: "Archivo Variable, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.9375rem"
-    fontWeight: 400
+    fontWeight: 620
     lineHeight: 1.45
   label:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "Archivo Variable, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.8125rem"
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.4
-  score-numeral:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 700
-    lineHeight: 1
-    fontFeature: "'tnum' 1"
 rounded:
-  lg: "8px"
-  xl: "12px"
-  2xl: "14px"
-  card: "18px"
-  sheet: "24px"
-  full: "9999px"
+  inset: "12px"
+  photo: "14px"
+  card: "24px"
+  capsule: "9999px"
 spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "12px"
-  lg: "16px"
+  hair: "4px"
+  xs: "8px"
+  sm: "12px"
+  md: "16px"
+  lg: "20px"
   xl: "24px"
-  2xl: "32px"
-  3xl: "48px"
+  section: "40px"
+  page: "48px"
 components:
   button-primary:
-    backgroundColor: "{colors.brand}"
-    textColor: "{colors.brand-ink}"
-    rounded: "{rounded.full}"
+    backgroundColor: "{colors.land}"
+    textColor: "{colors.on-land}"
+    typography: "{typography.control}"
+    rounded: "{rounded.capsule}"
     padding: "0 24px"
     height: "44px"
+  button-primary-on-land:
+    backgroundColor: "{colors.on-land}"
+    textColor: "{colors.surface}"
+    typography: "{typography.control}"
+    rounded: "{rounded.capsule}"
+    padding: "8px 8px 8px 20px"
+    height: "48px"
   button-secondary:
-    backgroundColor: "{colors.surface-2}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
+    typography: "{typography.control}"
+    rounded: "{rounded.capsule}"
     padding: "0 24px"
     height: "44px"
-  button-secondary-hover:
-    backgroundColor: "{colors.surface-3}"
   button-ghost:
     textColor: "{colors.ink-muted}"
-    rounded: "{rounded.full}"
-    padding: "0 24px"
-    height: "44px"
-  button-danger:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.danger}"
-    rounded: "{rounded.full}"
+    typography: "{typography.control}"
+    rounded: "{rounded.capsule}"
     padding: "0 24px"
     height: "44px"
   chip:
-    backgroundColor: "{colors.surface-2}"
-    textColor: "{colors.ink-muted}"
-    rounded: "{rounded.full}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.control}"
+    rounded: "{rounded.capsule}"
     padding: "0 16px"
     height: "44px"
   chip-pressed:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.bg}"
-  station-card:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.card}"
-  dish-row:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    typography: "{typography.dish-name}"
-    padding: "12px 16px"
-    height: "56px"
-  dish-row-hover:
-    backgroundColor: "{colors.surface-2}"
-  pick-tile:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.card}"
-    padding: "16px"
-    width: "248px"
-  score-ring:
-    textColor: "{colors.score-high}"
-    typography: "{typography.score-numeral}"
-    rounded: "{rounded.full}"
-    size: "48px"
-  dish-sheet:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.sheet}"
-    padding: "16px 20px 20px"
-  input:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.xl}"
+    backgroundColor: "{colors.sun}"
+    textColor: "{colors.on-land}"
+  status-capsule-open:
+    backgroundColor: "{colors.sun}"
+    textColor: "{colors.on-land}"
+    typography: "{typography.label}"
+    rounded: "{rounded.capsule}"
     padding: "0 14px"
-    height: "48px"
-  search-pill:
-    backgroundColor: "{colors.surface-2}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
-    padding: "0 44px"
-    height: "44px"
-  segmented-hall-switch:
-    backgroundColor: "{colors.surface-2}"
-    rounded: "{rounded.full}"
-    padding: "4px"
-  segmented-hall-switch-active:
+    height: "32px"
+  status-capsule-soon:
+    backgroundColor: "{colors.coral}"
+    textColor: "{colors.on-land}"
+  status-capsule-closed:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-  day-cell-active:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.bg}"
-    rounded: "{rounded.xl}"
-    size: "48px"
-  tab-bar-item-active:
-    textColor: "{colors.brand-text}"
-    height: "56px"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "16px 20px"
+  input-search:
+    backgroundColor: "{colors.surface-2}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.capsule}"
+    height: "48px"
+  nav-tab-active:
+    backgroundColor: "{colors.land}"
+    textColor: "{colors.on-land}"
+    rounded: "{rounded.capsule}"
+    size: "48px x 32px"
 ---
 
-# Design System: NU Dining
+# Design System: NURateOn
 
 ## Overview
 
-**Creative North Star: "The Late-Night Table"**
+**Creative North Star: "The Campus Guide Map"**
 
-NU Dining sits on the same shelf as Resy and Beli: a near-black app by default, warm off-white type, and food presented as tappable things rather than as a document. Every menu is the same three moves: a swipeable shelf of picks, each station as one grouped card of rows, and every dish opening the same bottom sheet. Scores live in Beli-style rings whose number always carries the meaning; the ring's tint only echoes it.
+The app is a printed campus guide map you can tap. The page is pond-blue water. Each dining hall is a lobe of flat land colour: Stetson East is green, International Village is coral and 60 Belvidere is lilac. Campus-wide content sits on sun yellow. A hall's lower edge is a wavy coastline where the water bites in, and its menu sits on solid land or on white cards set in the water. Real food photos are cropped into soft blob lobes, and they sit on the coast so they break over it. Controls are capsules. Everything is flat: the depth comes from colour, the ink outline and the photos lifting off the map, not from shadowed panels.
 
-Density is app-like, not editorial. Rows are 56px tall with a quiet second line, cards are 18px-rounded with hairline dividers between rows, and the type never climbs above 48px. One coral-red accent marks what you can act on and where you are. Everything else is neutral greys with a faint warm cast in dark mode and a cool cast in light mode.
+The density suits a phone that is opened in line, so the spacing is generous. One hall leads the page as a full-bleed land band, and the other halls follow as smaller lobe cards. The type has character on purpose: Bricolage Grotesque, set a little condensed and heavy, carries hall names and headings, and Archivo carries everything you read. Light is the default. Dark is a "night map" the visitor can choose, which is remembered and set before first paint. It deepens the water, dims the land slightly and keeps ink text on land.
 
-Dark is the default appearance; light is a remembered choice. The world was built to replace an editorial "poster" world (red plate, run-in text, heavy 800 weights, giant billing type), and those devices are rejected here.
+The rejected categories are the grey app with one accent, the warm cream food app and the superseded dark "Late-Night Table" world. The serif menu and the red "Lineup" poster were also rejected.
 
 **Key Characteristics:**
-- Dark by default (#0F0F10 ground, #1A1A1C cards); light on request, saved under `nu-dining:theme` and applied before first paint.
-- Grouped station cards: 18px radius, hairline row dividers, rows that open a sheet.
-- A horizontally swiping picks shelf whose next tile always peeks.
-- One bottom sheet per dish, the same anatomy everywhere.
-- Score rings tinted by tier, number always visible, 700 weight only there.
-- One coral-red accent for actions, the active tab and links.
-- System sans at 400, 500 and 600.
+- Pond-blue water ground with flat land colour, one colour per hall.
+- Coastline edges (SVG paths) that morph between halls in 0.4s with one overshoot.
+- Food photos cropped into five stable blob lobes, never rectangles, on the map surfaces.
+- White cards with a 1.5px ink outline and no shadow.
+- Capsules for every control; a round ink arrow chip on primary links.
+- Bricolage Grotesque display at weight 760, 96% width and -0.02em tracking over Archivo text.
 
 ## Colors
 
-A near-neutral, low-chroma ground with one coral-red accent and three score tints that only ever echo a number or a word.
+The palette is a children's-map set of flat, saturated land colours on pale water, with near-black ink as the only text colour on land.
 
 ### Primary
-
-- **Coral Plate Red** (`brand`): fills primary buttons, the 3px underline under the active desktop nav item and active meal tab, the account avatar, the logo flame, text selection, caret and native control accents. Its fill carries `brand-ink` white text. Light: #D41F35.
-- **Coral Link Red** (`brand-text`): the readable form of the accent, for text. Used for links ("Full lunch menu", "Show 4 more", "Clear filters"), the active mobile tab bar item, and the focus ring. Light: #C01B30.
-- **Coral Wash** (`brand-soft`): a tinted ground reserved for accent-adjacent quiet surfaces. Light: #FBE9EC.
+- **Stetson Meadow Green** (land): the main action colour and Stetson East's land. Used for primary capsules, the active nav disc, a met-goal day in the week strip, a goal-hitting chart bar and the selection highlight. Ink text is used on it, never white.
+- **Fern Text Green** (brand-text): green that is dark enough for text. Used for inline links ("All hours", "Open the feed"), the focus ring and caret-adjacent accents on water and white. In the night map it becomes a pale fern green (night-brand-text).
 
 ### Secondary
-
-- **Score High** (`score-high`), **Score Mid** (`score-mid`), **Score Low** (`score-low`): the ring and numeral tint for scores of 6.8 and above, 3.4 to 6.7, and below 3.4. Also the bucket range pills in the ranking sheet. Light: #13803F, #9A6A00, #C0262D.
+- **Village Coral** (coral): International Village's land, the "opening soon" status capsule and the vote-down pressed state.
+- **Belvidere Lilac** (lilac): 60 Belvidere's land.
+- **Sun Yellow** (sun): the "open now" status capsule, pressed chips and filters, the dice "pick for me" control and campus-wide content.
 
 ### Tertiary
-
-- **Open Green** (`open`) and **Soon Amber** (`warn`): status words ("Open until 10 PM", "Closing soon, 10 AM"). Their `-soft` grounds back success and warning notices. Light: #13803F, #A84B00.
-- **Danger** (`danger`, `danger-soft`): errors, the sign-out item, destructive buttons. Light: #B00D25.
-- **Gold** (`gold`, `gold-soft`) and **Series Blue** (`series-1`): Vote and Tracker data accents only.
+- **Pond Blue** (pond): the chart bar fill and the border of a logged day. It is a fill only. White text on it fails (2.77:1).
+- **Soft land tints** (land-soft, coral-soft, lilac-soft, sun-soft, pond-soft): the ground behind pick-tile photos, the camera lobe used when there is no photo, want-to-try lines and notice boxes.
+- **Northeastern Red** (nu-red): the logo flame, in both themes. It is never an action colour.
 
 ### Neutral
-
-- **Night Ground** (`bg`): the page. Light: #F4F4F5.
-- **Card** (`surface`): station cards, pick tiles, sheets, inputs, footer. Light: #FFFFFF.
-- **Raised Fill** (`surface-2`): pills, chips, search, secondary buttons, row hover. Light: #ECECEE.
-- **Pressed Fill** (`surface-3`): row active and secondary-button hover. Light: #E2E2E5.
-- **Warm Ink** (`ink`): primary text, and the fill of pressed chips and the selected day. Light: #141416.
-- **Muted Ink** (`ink-muted`): second lines, meta, inactive tabs. Light: #55555C.
-- **Subtle Ink** (`ink-subtle`): chevrons, placeholders, the "New" word, closed status. Light: #6B6B73.
-- **Hairline** (`line`): row dividers inside cards, tab baselines, sheet section rules. Light: #E2E2E5.
-- **Card Edge** (`card-line`): the 1px border on cards, sheets, the header and the tab bar. Light: #E6E6E9.
-- **Strong Line** (`line-strong`): non-text UI that must meet 3:1, such as input borders and the scrollbar. Light: #8D8D94.
-
-Every value above has a light counterpart under `:root` and its dark default under `:root[data-theme="dark"]`. The frontmatter records the dark default; the sidecar carries both. Raising contrast (`prefers-contrast: more`) swaps `card-line` to `line-strong` and `ink-muted` to `ink`.
-
-**Legacy aliases.** `plate`, `plate-ink`, `plate-muted` and `g1` to `g9` still resolve (to `brand`, `brand-ink`, `brand-soft` and the neutral roles above) so older screens keep rendering. They are aliases, not part of the system: new work uses the role names.
+- **Pond Water** (water): the page ground in light mode, and also the material of the translucent header (at 90%, blurred).
+- **Paper White** (surface): cards, sheets, the tab bar and secondary capsules.
+- **Shallows** (surface-2, surface-3): the search field, segmented-control wells, hover fills and skeletons.
+- **Map Ink** (ink): text on water and white. **Ink on Land** (on-land) is a fixed near-black used for text on every land colour in both themes.
+- **Ink Muted / Subtle** (ink-muted, ink-subtle): secondary text. Both pass 4.5:1 on water and on white.
+- **Card Ink Line** (card-line): the 1.5px outline on cards, chips and the tab bar. **Line** (line) is the hairline between list rows.
+- **Score ring tones** (score-high, score-mid, score-low): the ring and number of a score badge. The number is always printed, so the colour never carries the meaning alone.
 
 ### Named Rules
+**The Ink on Land Rule.** Text on any land, sun or coral fill is on-land (#17201A) in both themes, never white. Every pairing measures 5.6:1 or higher, from night coral up to sun yellow at 12.5:1.
 
-**The One Accent Rule.** Coral red means "act here" or "you are here": a primary button, the active tab, a link. It never fills a card, a header or a section ground.
+**The One Hall, One Land Rule.** A hall's colour is its identity everywhere: its band, its card, its feed tag and its photo tints. Stetson East is land, International Village is coral, 60 Belvidere is lilac and campus is sun. Don't give a hall another hall's colour, and don't use a land colour for decoration that has nothing to do with its hall.
 
-**The Number Carries It Rule.** Score tint, status colour and tier colour always sit on a number or a word that says the same thing. Colour alone never carries meaning.
+**The Red Flame Rule.** Northeastern red appears only in the logo flame. Actions are green.
 
 ## Typography
 
-**Display Font:** the system sans (SF Pro on Apple, Segoe UI on Windows, Roboto on Android), falling back to Helvetica Neue, Arial, sans-serif.
-**Body Font:** the same system sans.
+**Display Font:** Bricolage Grotesque Variable (falling back to Archivo, then the system UI stack)
+**Body Font:** Archivo Variable (with the system UI stack)
 
-**Character:** one native family at three weights, the way a phone app reads. Hierarchy comes from size steps and weight, never from a second face, caps or tracking.
+**Character:** The heavy, slightly condensed Bricolage Grotesque (optical sizing on, 96% width) makes hall names read like labels on a printed map. Archivo is a sturdy, neutral grotesk for menus, facts and controls. The pairing was amended at the user's request for characterful, vibrant type. Text sizes are in rem on an Apple-style scale (13 / 15 / 17 / 20 / 22 / 32 / 48), so they follow the reader's text-size setting.
 
 ### Hierarchy
-
-- **Display** (600, 3rem, 1.08): the single big figure on a data screen, such as Tracker's calories left. Not a page title.
-- **Headline** (600, 2rem, 1.15): page titles ("Today's menus") and the auth screens.
-- **Title** (600, 1.375rem, 1.3): the picks shelf heading and hall card names on Today.
-- **Title small** (600, 1.25rem, 1.35): station names above their cards, sheet titles, empty-state titles.
-- **Body** (400, 1.0625rem, 1.5): running text and sheet descriptions. Reading width stays near 42rem (`max-w-2xl`).
-- **Dish name** (500, 1.0625rem, about 1.375): the name in every dish row. Pick tiles and ranking options step it to 600.
-- **Subhead** (400 or 600, 0.9375rem, 1.45): status lines, counts, chips, buttons at small size, link actions.
-- **Label** (400, 0.8125rem, 1.4): the quiet second line under a dish, tile station names, nutrition labels, tab bar labels.
-- **Score numeral** (700, tabular, 0.8125rem to 2.75rem by ring size): only inside score rings and score-range pills.
-
-Headings h1 to h3 get `-0.02em` tracking and balanced wrapping; paragraphs get pretty wrapping. All sizes are in rem so they follow the reader's text-size setting.
+- **Display** (760, 3.25rem on phones to 5rem, line-height 0.9): the lead hall's name on its land band. On the menu page the hall name is 3rem to 4.25rem.
+- **Headline** (760, 2.5rem on phones to 3rem, line-height 0.98): page titles ("Today's menus").
+- **Title** (700, 1.75rem, line-height 1): section heads ("The other halls", picks shelf, sheet titles). Station names are 1.5rem and other-hall names on cards are 2rem.
+- **Title small** (700, 1.125 to 1.25rem): pick-tile dish names, post dish names, the meal line on a card.
+- **Body** (400, 17px, line-height 1.5): reading text, descriptions and post bodies. Reading blocks are capped near 42rem.
+- **Body strong** (560, 17px): dish names in rows.
+- **Control** (620, 15 to 17px): button and chip labels.
+- **Label** (600, 13px): status capsules, hall tags and fact lines ("Cucina · 24 g protein"). Nutrition facts use tabular figures.
 
 ### Named Rules
-
-**The 600 Ceiling Rule.** Text tops out at 600. 700 is reserved for score numerals; nothing anywhere is heavier.
-
-**The Tabular Number Rule.** Calories, counts, dates, scores and nutrition use tabular figures so columns of numbers hold still.
+**The Display Is for Names Rule.** Bricolage is used for hall names, page and section titles, dish names in tiles and posts, and big numbers (vote scores). Body text, facts and controls are always Archivo.
 
 ## Layout
 
-A single column on phones that widens to a centred container (`max-w-6xl`, 72rem) with 16px side padding (24px from 640px). The menu narrows to 64rem, Your list to 48rem. The header is 64px and sticky; on phones a five-item tab bar is fixed at the bottom with safe-area padding, and on 768px and up it is replaced by inline nav in the header.
+The content column is centred with a maximum of 72rem (max-w-6xl), with 16px side padding on phones and 24px from the small breakpoint. The lead hall band breaks out of the column to full bleed and holds its content at the same 72rem. Pages open with a headline, then the lead band, then a 2-column grid of the other halls from the 640px breakpoint (1 column on phones). After that comes a feed strip, which is a horizontal snap row on phones and a 2- to 4-column grid on wider screens. Shelves of pick tiles scroll horizontally with snap and bleed to the screen edge on phones.
 
-The menu's controls stack in a fixed order: hall segmented switch, day strip, meal tabs, a status line, then search and filter chips, then the picks shelf, then station cards. Station jump pills stick under the header. From 1024px station cards flow into two balanced columns; Today's hall cards sit three across from 768px.
-
-Spacing rhythm is a 4px base: 4 and 8 inside controls, 12 between tiles and row elements, 16 for card padding and side gutters, 24 to 32 between sections (station cards are 28px apart), 48 for page top padding on wider screens. Horizontal rows (picks shelf, day strip, chips, station rail) bleed to the screen edge on phones and scroll with snap and hidden scrollbars.
+Spacing steps are 4 / 8 / 12 / 16 / 20 / 24 / 40 / 48px. Cards pad 16 to 20px, sections sit 40px apart and page headers have 32 to 48px below them. Every target is at least 44px: capsules are 44 to 48px tall and tab items are 56px. On phones the tab bar floats, so the footer reserves 112px at its foot.
 
 ## Elevation & Depth
 
-Depth is tonal first. Cards are a step lighter than the ground in dark mode, and a white card on a light-grey ground in light mode, each with a 1px `card-line` border. In light mode cards add one soft, ambient two-layer shadow; in dark mode the shadow token is `none` and the tone step does the work. The header and tab bar are a translucent material (86% ground with 20px blur and 180% saturation), which falls back to the solid ground under `prefers-reduced-transparency`. Sheets sit over a scrim (40% black light, 60% dark).
+The map is flat. The `--shadow` token is `none` in both themes, so cards, sheets and menus show depth through the 1.5px ink outline and the water around them. There is one lift. A food photo that breaks a coastline casts a soft drop shadow under its lobe, as though it were a cutout sticker on the map. Only the functional layer uses translucency: the header is water at 90% with a saturate(180%) blur(20px) material, which turns opaque for people who ask for reduced transparency.
 
 ### Shadow Vocabulary
-
-- **Card** (`box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 6px 16px -6px rgb(0 0 0 / 0.08)` light, `none` dark): station cards, pick tiles, hall cards, sheets, the account menu, the active hall in the switch.
+- **Lobe lift, lead** (`filter: drop-shadow(0 10px 16px rgb(0 0 0 / 0.22))`): the lead dish photo crossing the coast of the lead hall band.
+- **Lobe lift, card** (`filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.18))`): the dish photo on an other-hall card.
 
 ### Named Rules
-
-**The Tone Not Shadow Rule.** In dark mode a surface is raised by stepping `bg` to `surface` to `surface-2`, never by adding a shadow.
+**The Flat Map Rule.** Surfaces never cast box shadows. If something needs separating, give it the ink outline, a land fill or water around it. The only shadow follows a photo lobe's own silhouette.
 
 ## Shapes
 
-Soft, consistent, app-native rounding. Containers that hold content are 18px (`card`); sheets are 24px on top (all four corners when centred on wider screens); inline grouped panels such as the nutrition grid, inputs and day cells are 12px; notices and the account menu 14px. Anything you tap as a single control (buttons, chips, search, the hall switch, station pills, the avatar, score rings) is a full pill or circle. Inside a card, rows are separated by a 1px hairline and the card clips them (`overflow: hidden`), so the first and last rows inherit the card's corners.
+There are three shape families, and each has one job:
+- **Lobes**: five blob outlines in a 0 to 1 box, applied as SVG clip paths. A dish's name hashes to a lobe, so a dish keeps its shape everywhere.
+- **Coastlines**: an SVG path along the lower edge of each hall's land, filled with the colour of the water below. The three halls share one set of path commands, so the coast morphs when the hall changes.
+- **Capsules**: fully rounded (9999px) buttons, chips, status pills, hall tags, the search field and the tab bar.
+
+Cards and the hall land on wide screens use generous rounding (24px). Sheets use 24px top corners on phones and all four corners when centred. Post photos inside cards use 14px. Small inset controls such as steppers and menu items use 12px.
 
 ## Components
 
 ### Buttons
-
-Calm, pill-shaped and confident.
-- **Shape:** full pill (9999px); minimum height 44px (48px at large size).
-- **Primary:** `brand` fill, `brand-ink` text, 600 weight, 24px horizontal padding. Hover brightens 10%, active dims 5%.
-- **Secondary:** `surface-2` fill, `ink` text; hover to `surface-3`. Used for "Add to my log", "Sign in" and "Official site".
-- **Ghost:** no fill, `ink-muted` text, `surface-2` on hover.
-- **Danger:** `surface` fill, `danger` text, hairline border, `danger-soft` on hover.
-- **Motion:** 200ms on `cubic-bezier(0.25, 0.1, 0.25, 1)`; every button scales to 0.98 on press. Disabled is 50% opacity.
+Buttons are friendly and tactile: capsules that press in.
+- **Shape:** a capsule (9999px), at least 44px tall (48px for large).
+- **Primary:** land green with on-land text, at weight 620 and 24px side padding.
+- **Primary on a hall's own land:** an on-land ink capsule with white text, so it doesn't vanish into green. Its arrow chip turns white with ink.
+- **Arrow chip:** primary links that go somewhere ("Dinner menu") end in a round 32px chip. It is ink with a white arrow on light capsules and white with an ink arrow on ink capsules. The capsule keeps 8px of right padding so the chip sits in the end of the capsule.
+- **Secondary:** white with a 1.5px card-line outline and ink text. On land it is white with an on-land outline.
+- **Ghost / Danger:** ghost is muted ink text with a shallows hover. Danger is white with a 1.5px outline in danger red.
+- **States:** hover brightens fills by 5 to 10%, press scales to 0.97 over 200ms on the Apple ease, and disabled drops to 50% opacity. The 2px focus ring in brand-text green, offset 2px, is never removed.
 
 ### Chips
+- **Style:** a white capsule with a 1.5px outline at 40% ink (30% on composer hall choices), 44px tall, label at 600.
+- **State:** pressed chips fill sun yellow with a full ink outline and on-land text, and they set `aria-pressed`. Hall-choice chips press to their hall's land colour instead.
 
-- **Style:** full pill, 44px tall, 16px padding, `surface-2` fill, `ink-muted` 600 text, optional 16px leading icon.
-- **State:** pressed flips to an `ink` fill with `bg` text and exposes `aria-pressed`. Filter and allergen chips share this.
+### Status capsule (signature)
+A 32px capsule that says a hall's state in words: sun yellow means open ("Open until 10 PM"), coral means opening soon, and white with an ink outline means closed. It sits above the hall's name on its land.
 
 ### Cards / Containers
+- **Corner Style:** 24px.
+- **Background:** paper white, set in the water.
+- **Shadow Strategy:** none (see The Flat Map Rule).
+- **Border:** 1.5px card-line ink.
+- **Internal Padding:** 16 to 20px. List rows inside a card are split by hairline `line` dividers.
+- **Hall card:** a card whose top is the hall's land with a coastline into the white. The dish photo hangs over the coast, and the actions sit at the card's foot.
 
-- **Corner Style:** 18px.
-- **Background:** `surface`.
-- **Shadow Strategy:** the Card shadow in light, none in dark (see Elevation & Depth).
-- **Border:** 1px `card-line`; rows inside divided by 1px `line`.
-- **Internal Padding:** 16px.
+### Dish row and pick tile
+- **Row:** at least 56px tall, with a 56px lobe photo, the dish name in body strong, a 13px fact line, then a score ring or calories and a chevron.
+- **Pick tile:** a 15.5rem card with a 144px band of the hall's soft tint holding a large lobe photo, the dish name in title small, and facts at the foot. When the dice lands on a tile, it lifts by 4px, scales to 1.03 and gets a 4px sun ring, using the map ease.
+
+### Imagery
+Imagery follows a strict precedence. A student's photo of the dish always wins. Next comes a CC0 or public-domain stock photo, but only when `foodPhotos.js` matches the dish name exactly ("Pepperoni Pizza" gets the photo and "Cheese Pizza" does not). Stock photos are labelled "Photo for illustration" wherever they could pass for the hall's own plate. Otherwise the slot is a plain lobe of the hall's soft tint with a faint camera that invites the first student photo. A wrong plate is worse than no plate.
+
+### Score badge
+A ring tinted by score (high 6.8 and up, mid 3.4 and up, low below that) with the number at weight 700 in tabular figures. It comes in 40, 48 and 112px sizes, and a perfect 10.0 steps its text down.
 
 ### Inputs / Fields
-
-- **Style:** 48px tall, 12px radius, `surface` fill, 1px `line-strong` border at 60% (full on hover), 17px text, `ink-subtle` placeholder. Labels sit above at 15px 600.
-- **Focus:** border and a 2px ring in `brand-text`.
-- **Error / Disabled:** `danger` border with the error text below at 15px 500; disabled at 60% opacity.
-- **Search pill:** the menu search is a 44px full pill in `surface-2` with a leading search icon and a clear button.
+- **Style:** a shallows (surface-2) fill with no border. The search field is a 48px capsule and the composer textarea uses 12px corners. Placeholders use ink-subtle.
+- **Focus:** a 2px brand-text outline.
 
 ### Navigation
+- **Header:** sticky water material, 64px tall, with the logo (ink bowl and red flame, the "NURateOn" wordmark in Bricolage 760), then nav capsules from 768px, then the theme toggle and account menu. The active nav capsule is land green with on-land text at 600. Inactive capsules are muted ink at 500 with a shallows hover.
+- **Phone tab bar:** a floating white capsule with an ink outline and five items, 56px tall. The active item's icon sits in a land-green disc (48 by 32px) that scales from 0.9 to 1 on the map ease.
 
-- **Desktop header:** logo, then 15px nav items in `ink-muted` 500; the active item is `ink` 600 with a 3px `brand` bar along the header's bottom edge. Theme toggle (sun or moon, 44px circle) and the account menu sit right.
-- **Mobile tab bar:** five items, 56px tall, 22px icon over a 13px label; active is `brand-text` with a heavier icon stroke.
-- **Hall switch:** a full-pill segmented control in `surface-2`; the active hall is a `surface` pill with the card shadow and a hairline ring.
-- **Day strip:** 48px cells (short weekday over the date); the selected day is an `ink` fill with `bg` text, 12px radius.
-- **Meal tabs:** text tabs on a hairline baseline; active is `ink` 600 with a 3px `brand` underline.
+### Sheets
+Dialogs are bottom sheets on phones and centred panels from 640px. They are paper white with an ink outline and 24px corners, have a grabber on phones and a title in Bricolage at 1.75rem. They rise in 420ms on the gentle spring over a scrim at 45% (60% at night).
 
-### Score Ring (signature)
+### Feed post
+A white outlined card. It opens with a hall tag (a capsule in the hall's land colour), then "A student" and the time, the dish in title small, the text in body and an optional 4:3 photo with 14px corners. A vote column sits on the right: 44px round buttons around the score in Bricolage 760. A pressed vote-up fills land green and a pressed vote-down fills coral.
 
-A circle with a 2px border (3px at large) and a bold tabular numeral, both tinted by tier: `score-high` from 6.8, `score-mid` from 3.4, `score-low` below. Sizes are 40px in rows and tiles, 48px in the sheet and 112px for the result of a ranking, which lands with a lively spring. A perfect 10.0 steps the numeral down a size. Screen readers hear "Campus score 6.9 out of 10".
-
-### Picks Shelf (signature)
-
-A titled row ("Lunch picks") with a quiet count note on the right, then tiles 248px wide (224px from 640px) that snap as you swipe, with the next tile always peeking. A tile is a card holding a 13px station name, a 17px 600 dish name clamped to two lines, an optional two-line description in the dining team's own words, and a foot with calories and the score ring. Tiles scale to 0.98 on press.
-
-### Dish Row and Station Card
-
-A station is a 20px 600 name with a tabular count, over one card of dish rows. A row is at least 56px with 16px padding: the dish name at 500, an optional muted 13px second line (your score, diet words, calories), then the ring or calories, then a chevron. Hover is `surface-2` and active is `surface-3`. Four dishes show at first; "Show N more" is a `brand-text` row. Sides and sauces fold into a final row.
-
-### Dish Sheet
-
-A bottom sheet on phones (24px top radius, grabber, springs up) and a centred dialog from 640px. In order: title and a muted description line, description, campus and personal score rings, a four-column nutrition grid in a 12px hairline-divided panel, "Contains" allergens, a folding ingredients list, then "Rank this dish" (primary) and "Add to my log" (secondary). Escape and the scrim close it; focus is trapped and returned.
-
-### Status and "New"
-
-Hall status is a 600-weight word: "Open until 10 PM" in `open`, "Closing soon, 10 AM" in `warn`, "Closed, opens 4 PM" in `ink-subtle`. "New" is a 13px 600 word in `ink-subtle` riding inline after the dish name, never a badge or a filled tag.
+### Motion
+- **Map ease** (cubic-bezier(0.34, 1.4, 0.64, 1), 400ms): the world's single overshoot. It drives the coastline morph, the active tab disc, vote presses, week-strip days and the lit pick tile. The detector's bounce-easing advisory on it is intentional.
+- **Apple ease** (cubic-bezier(0.25, 0.1, 0.25, 1)): colour changes, button presses at 200ms, and page and content fades at 220 to 400ms.
+- **Springs:** a gentle spring for sheets and steps, and a lively spring used only for a ranking's score landing.
+- **Confetti:** a one-shot burst under 2 seconds in the five land colours. It never blocks taps and is skipped for reduced motion. Reduced motion turns all animation off.
 
 ## Do's and Don'ts
 
 ### Do:
-
-- **Do** default to dark and read every colour through its role token so the light appearance follows automatically.
-- **Do** put a station's dishes in one 18px card with hairline row dividers, and let every row open the dish sheet.
-- **Do** show the number inside every score ring, tinted by tier at 6.8 and 3.4.
-- **Do** keep coral red to primary buttons, the active tab indicator, links and the focus ring.
-- **Do** write status as words ("Open until 10 PM"), tinted `open`, `warn` or `ink-subtle`.
-- **Do** keep every tap target at least 44px and every pill fully rounded.
-- **Do** use `cubic-bezier(0.25, 0.1, 0.25, 1)` for state changes and the springs only for sheets settling and a score landing; respect reduced motion and reduced transparency.
+- **Do** put on-land ink (#17201A) on every land, coral, lilac and sun fill, in both themes.
+- **Do** give each hall its own land colour on every surface that names it.
+- **Do** crop food photos into lobes and let the lead photo break the hall's coastline.
+- **Do** use the 1.5px ink outline and water for separation, and keep `--shadow` at none.
+- **Do** make every control a capsule at least 44px tall. Use a land-green primary on white or water, and an ink primary on the hall's own land.
+- **Do** say status in words inside the status capsule. Colour backs up the words.
+- **Do** reserve the map ease's overshoot (400ms) for map gestures: coast, tab disc, votes and the lit tile.
+- **Do** show stock food photos only on a strict name match, label them for illustration, and let a student photo replace them.
 
 ### Don't:
-
-- **Don't** use weights above 600 for text; 700 is only for score numerals, and 800 or 900 never.
-- **Don't** fill a card, section or header with coral red, or use it as a status colour.
-- **Don't** make "New" a filled badge, pill or coloured tag.
-- **Don't** let colour alone carry a score, status or selection; pair it with the number, the word or `aria-pressed`/`aria-current`.
-- **Don't** bring back the poster devices this world replaced: run-in text, billing-sized type (the unused `headliner` and `support` sizes), or caps-and-tracking labels.
-- **Don't** add shadows in dark mode; raise with a tone step instead.
-- **Don't** use `plate*` or `g1` to `g9` in new code; they are legacy aliases.
+- **Don't** put white text on land green, coral, lilac, sun or pond.
+- **Don't** use Northeastern red for actions, links or status. It belongs to the logo flame.
+- **Don't** put box shadows on cards, sheets or menus. The only shadow is the drop shadow that follows a photo lobe.
+- **Don't** show a loosely matched stock photo. Use the camera lobe instead.
+- **Don't** set body text, facts or controls in Bricolage Grotesque.
+- **Don't** bring back the grey-plus-one-accent look, the warm cream look or the dark "Late-Night Table" look.

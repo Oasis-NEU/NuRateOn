@@ -10,7 +10,7 @@ export const FEEDBACK_MAX = 1000;
 export const FEEDBACK_KINDS = [
   { key: 'bug', label: 'Something’s broken', hint: 'What happened, and what did you expect?' },
   { key: 'menu', label: 'Menu or hours wrong', hint: 'Which dish or hall, and what’s wrong: calories, allergens, hours…' },
-  { key: 'idea', label: 'Idea', hint: 'What would make NU Dining better for you?' },
+  { key: 'idea', label: 'Idea', hint: 'What would make NURateOn better for you?' },
   { key: 'other', label: 'Other', hint: 'Tell us anything.' },
 ];
 

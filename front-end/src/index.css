@@ -1,96 +1,124 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/archivo';
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
 
 /*
- * Design tokens. NU Dining sits beside Resy and Beli: a near-black app by
- * default (light on request), warm off-white type, grouped cards, one
- * coral-red accent for actions and the current selection, and score badges
- * coloured by how well a dish is ranked (the number always carries the
- * meaning; colour only echoes it).
+ * NURateOn as a campus guide map. The page is water (pale pond blue), each
+ * dining hall is a lobe of flat land colour (Stetson East green,
+ * International Village coral, 60 Belvidere lilac), controls are capsules,
+ * and real food photos are cropped into lobes. Cards are white with a thin
+ * ink outline and no shadow: the map is flat.
  *
- * Appearance: dark unless the visitor picks light. index.html sets
- * data-theme before first paint from the saved choice, so there is no flash.
+ * Appearance: light unless the visitor picks dark (a night map). index.html
+ * sets data-theme before first paint from the saved choice.
  *
  * Every text pairing meets WCAG AA (4.5:1) on the surface it sits on in both
- * appearances; line-strong meets 3:1 for non-text UI.
+ * appearances; ink is the text colour on every land colour.
  */
 :root {
   color-scheme: light;
-  --bg: #F4F4F5;
+  --bg: #EAF3FA;
   --surface: #FFFFFF;
-  --surface-2: #ECECEE;
-  --surface-3: #E2E2E5;
-  --ink: #141416;
-  --ink-muted: #55555C;
-  --ink-subtle: #64646C;
-  --line: #E2E2E5;
-  --line-strong: #8D8D94;
-  --card-line: #E6E6E9;
+  --surface-2: #DDEBF5;
+  --surface-3: #CBDFEE;
+  --ink: #1E231F;
+  --ink-muted: #46504A;
+  --ink-subtle: #535D57;
+  --line: #D6E4EE;
+  --line-strong: #6B7A82;
+  --card-line: #2A302B;
 
-  --brand: #D41F35;
-  --brand-ink: #FFFFFF;
-  --brand-soft: #FBE9EC;
-  --brand-text: #C01B30;
+  /* Land colours. Ink reads on all of them. */
+  --land: #8ED462;
+  --coral: #FF705D;
+  --lilac: #D2B0FF;
+  --sun: #F5E211;
+  --pond: #2BA0FF;
+  --land-soft: #DCF3CC;
+  --coral-soft: #FFE0DA;
+  --lilac-soft: #EFE3FF;
+  --sun-soft: #FCF6B8;
+  --pond-soft: #D3EAFF;
+  /* The logo's flame: Northeastern red in both appearances. */
+  --nu-red: #D41F35;
+  /* Text on any land colour, in both appearances. */
+  --on-land: #17201A;
+  --on-land-muted: #2F3A33;
 
-  --score-high: #13803F;
-  --score-mid: #9A6A00;
-  --score-low: #C0262D;
+  --brand: var(--land);
+  --brand-ink: var(--ink);
+  --brand-soft: var(--land-soft);
+  --brand-text: #2C6A0E;
 
-  --danger: #B00D25;
-  --danger-soft: #FBEAEC;
-  --open: #13803F;
-  --open-soft: #E6F4EA;
-  --warn: #A84B00;
-  --warn-soft: #FDF0E2;
-  --gold: #8A5A06;
-  --gold-soft: #FBF1DA;
-  --series-1: #2a78d6;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 6px 16px -6px rgb(0 0 0 / 0.08);
-  --bar: rgb(244 244 245 / 0.86);
-  --scrim: rgb(0 0 0 / 0.4);
+  --score-high: #1C7010;
+  --score-mid: #8A5E00;
+  --score-low: #C42E1F;
+
+  --danger: #B3261A;
+  --danger-soft: #FFE0DA;
+  --open: #1C7010;
+  --open-soft: #DCF3CC;
+  --warn: #9A4D00;
+  --warn-soft: #FCF6B8;
+  --gold: #7A5A00;
+  --gold-soft: #FCF6B8;
+  --series-1: #1A6FB8;
+  --shadow: none;
+  --bar: rgb(234 243 250 / 0.9);
+  --scrim: rgb(14 22 28 / 0.45);
 
   /* Legacy names kept so older screens still resolve. */
   --plate: var(--brand);
   --plate-ink: var(--brand-ink);
   --plate-muted: var(--brand-soft);
   --g1: var(--surface-2); --g2: var(--surface-3); --g3: var(--line); --g4: var(--line-strong); --g5: var(--line-strong);
-  --g6: var(--ink-subtle); --g7: var(--ink-muted); --g8: #2A2A2E; --g9: var(--ink);
+  --g6: var(--ink-subtle); --g7: var(--ink-muted); --g8: #2A302B; --g9: var(--ink);
 }
 
+/* A night map: deep water, the same land colours slightly dimmed, ink still on land. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0F0F10;
-  --surface: #1A1A1C;
-  --surface-2: #242427;
-  --surface-3: #2E2E32;
-  --ink: #F3F1ED;
-  --ink-muted: #ABA8A2;
-  --ink-subtle: #908D87;
-  --line: #2C2C30;
-  --line-strong: #6E6C68;
-  --card-line: #262629;
+  --bg: #0C1820;
+  --surface: #14232C;
+  --surface-2: #1C2F3A;
+  --surface-3: #263B47;
+  --ink: #EEF3EC;
+  --ink-muted: #AEBCB4;
+  --ink-subtle: #9AA9A1;
+  --line: #24363F;
+  --line-strong: #71858F;
+  --card-line: #71858F;
 
-  --brand: #E0283C;
-  --brand-ink: #FFFFFF;
-  --brand-soft: #3A1A1E;
-  --brand-text: #FF6B76;
+  --land: #84C95A;
+  --coral: #F7695A;
+  --lilac: #C4A1F5;
+  --sun: #EAD80F;
+  --pond: #3FA8FF;
+  --land-soft: #1D3317;
+  --coral-soft: #3A1E1A;
+  --lilac-soft: #2B2140;
+  --sun-soft: #353010;
+  --pond-soft: #12304A;
 
-  --score-high: #4CD38A;
-  --score-mid: #E8B54A;
-  --score-low: #FF7A7A;
+  --brand-ink: #15201A;
+  --brand-text: #A5DF7E;
 
-  --danger: #FF8792;
-  --danger-soft: #3A1519;
-  --open: #4CD38A;
-  --open-soft: #10291B;
-  --warn: #FFB340;
-  --warn-soft: #33240C;
-  --gold: #E8B64C;
-  --gold-soft: #33280F;
-  --series-1: #3987e5;
-  --shadow: none;
-  --bar: rgb(15 15 16 / 0.86);
+  --score-high: #8EDB69;
+  --score-mid: #F0C24A;
+  --score-low: #FF8A7A;
+
+  --danger: #FF8A7A;
+  --danger-soft: #3A1E1A;
+  --open: #8EDB69;
+  --open-soft: #1D3317;
+  --warn: #F4C14A;
+  --warn-soft: #353010;
+  --gold: #EAD80F;
+  --gold-soft: #353010;
+  --series-1: #5FB5FF;
+  --bar: rgb(12 24 32 / 0.9);
   --scrim: rgb(0 0 0 / 0.6);
-  --g8: #D9D6D0;
+  --g8: #D9E2DC;
 }
 
 @theme inline {
@@ -133,10 +161,23 @@
   --color-warn-soft: var(--warn-soft);
   --color-series-1: var(--series-1);
   --color-bar: var(--bar);
+  --color-land: var(--land);
+  --color-on-land: var(--on-land);
+  --color-on-land-muted: var(--on-land-muted);
+  --color-coral: var(--coral);
+  --color-lilac: var(--lilac);
+  --color-sun: var(--sun);
+  --color-pond: var(--pond);
+  --color-land-soft: var(--land-soft);
+  --color-coral-soft: var(--coral-soft);
+  --color-lilac-soft: var(--lilac-soft);
+  --color-sun-soft: var(--sun-soft);
+  --color-pond-soft: var(--pond-soft);
   --shadow-card: var(--shadow);
 
   /* The system font: SF on Apple devices, Segoe UI on Windows, Roboto on Android. */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Archivo Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Archivo Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   /*
    * Apple's type scale, in rem so it follows the reader's text-size setting:
@@ -158,8 +199,10 @@
   --text-hero--line-height: 1.08;
 
   --radius-2xl: 14px;
-  --radius-card: 18px;
+  --radius-card: 24px;
   --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* The map's one motion: 0.4s with a single overshoot. */
+  --ease-map: cubic-bezier(0.34, 1.4, 0.64, 1);
   /*
    * Springs, after Material 3 Expressive's spring motion, written as CSS
    * linear() curves. Gentle: sheets settling (2% overshoot). Lively: the one
@@ -174,6 +217,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
+    overflow-x: clip;
     background-color: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
@@ -203,6 +247,12 @@
   h1, h2, h3 {
     text-wrap: balance;
     letter-spacing: -0.02em;
+    font-weight: 650;
+  }
+  /* The display face: Bricolage Grotesque, a little condensed, inky at size. */
+  .font-display {
+    font-optical-sizing: auto;
+    font-stretch: 96%;
   }
   p { text-wrap: pretty; }
   button, [role="button"], a, summary, select, label[for] {
